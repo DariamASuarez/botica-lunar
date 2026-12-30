@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#181529">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Resuelve ecuaciones paso a paso en una botica mágica. Combina ingredientes y operaciones para atender a los habitantes del bosque.">
-<title>Botica Lunar 10 · El mapa de los faroles</title>
+<title>Botica Lunar: El arte de las ecuaciones.</title>
 <style>:root{color-scheme:dark;--tinta:#1c1729;--oro:#ffd991;--leche:#fff1d7;--verde:#79edcf;--borde:#786045;--serif:Georgia,'Times New Roman',serif;--hueco:clamp(12px,2.3svh,26px);--objeto:clamp(84px,11.8svh,112px)}
 *{box-sizing:border-box}
 body{background:#141222;color:var(--leche);margin:0;font:16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
@@ -247,12 +247,13 @@ h3{margin-bottom:7px}
 .ornamento{display:block;width:54%;height:auto;max-height:13svh;margin:0 auto 1.15vw;filter:drop-shadow(0 2px 3px #220c30) drop-shadow(0 0 13px #ffc45042);color:#f9ce83}
 .estrella-luz{animation:titilar 2.8s ease-in-out infinite}
 @keyframes titilar{50%{opacity:.27}}
-#tituloPortada{font:700 min(8.9vw,17.2svh)/.96 Georgia,'Times New Roman',serif;letter-spacing:-.046em;filter:drop-shadow(0 .028em 0 #793d2a) drop-shadow(0 .05em 0 #36192b) drop-shadow(0 .065em .12em #0a092d);text-shadow:none}
-#tituloPortada span{display:block;padding:0 .15em .05em;color:var(--oro);background:linear-gradient(#fff5cb 12%,#ffda85 60%,#efa857 96%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-#tituloPortada span+span{margin-top:-.09em;font-size:1.04em}
-#logotipo p{display:flex;justify-content:center;align-items:center;gap:.8em;margin:min(2vw,3.5svh) auto min(3.4vw,6svh);color:#fff1cb;font:italic min(1.95vw,3.8svh)/1.25 Georgia,serif;text-shadow:0 2px 4px #07041e}
-#logotipo p:before,#logotipo p:after{content:"";width:1.8em;height:1px;background:linear-gradient(90deg,transparent,#efbb66)}
-#logotipo p:after{transform:rotate(180deg)}
+#tituloPortada{font:inherit;color:inherit;letter-spacing:normal;text-shadow:none}
+.rotuloLunar{display:block;font:700 min(8.9vw,17.2svh)/.96 Georgia,'Times New Roman',serif;letter-spacing:-.046em;filter:drop-shadow(0 .028em 0 #793d2a) drop-shadow(0 .05em 0 #36192b) drop-shadow(0 .065em .12em #0a092d);text-shadow:none}
+.rotuloLunar span{display:block;padding:0 .15em .05em;color:var(--oro);background:linear-gradient(#fff5cb 12%,#ffda85 60%,#efa857 96%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.rotuloLunar span+span{margin-top:-.09em;font-size:1.04em}
+#logotipo .subtitulo{display:flex;justify-content:center;align-items:center;gap:.8em;margin:min(2vw,3.5svh) auto min(3.4vw,6svh);color:#fff1cb;font:italic min(1.95vw,3.8svh)/1.25 Georgia,serif;text-shadow:0 2px 4px #07041e}
+#logotipo .subtitulo:before,#logotipo .subtitulo:after{content:"";width:1.8em;height:1px;background:linear-gradient(90deg,transparent,#efbb66)}
+#logotipo .subtitulo:after{transform:rotate(180deg)}
 #iniciar{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.57em;width:min(19vw,315px);height:clamp(53px,5.1vw,84px);font:700 clamp(22px,2.23vw,38px) Georgia,serif;border-radius:17px;letter-spacing:.02em;background:linear-gradient(#ffe6a8,#ffca6b 66%,#ecac52);border:2px solid #fff0bf;box-shadow:inset 0 0 0 3px #e6a658,inset 0 0 0 4px #a25e31,0 4px #a75f36,0 7px #33172c,0 8px 22px #0c0c2fc9;color:#381e2d}
 #iniciar svg{width:.79em;height:.79em}
 #iniciar:before,#iniciar:after{content:"";position:absolute;left:-.73em;width:.42em;height:.42em;rotate:45deg;background:#ffdb8a;box-shadow:0 0 12px #ffca72ad;border:1px solid #fff4bc}
@@ -295,9 +296,9 @@ h3{margin-bottom:7px}
 @media(max-aspect-ratio: 3/2) and (min-aspect-ratio: 1/1){
  #bosque{object-position:23% center}
  #logotipo{width:47%}
- #tituloPortada{font-size:10.5vw}
+ .rotuloLunar{font-size:10.5vw}
  #iniciar{width:25vw}
- #logotipo p{font-size:2.25vw}
+ #logotipo .subtitulo{font-size:2.25vw}
 }
 @media(max-aspect-ratio: 1/1){
  #portada{align-items:flex-end;background:#0e1028}
@@ -307,22 +308,22 @@ h3{margin-bottom:7px}
  #luciernagas{opacity:.72}
  #logotipo{width:100%;padding:0 10px max(7svh,35px)}
  .ornamento{width:min(43vw,24svh);margin:0 auto 1.6svh}
- #tituloPortada{font-size:min(17vw,9svh)}
- #tituloPortada span{display:block}
- #logotipo p{font-size:clamp(17px,2.6svh,28px);margin:2.4svh 0 4svh}
+ .rotuloLunar{font-size:min(17vw,9svh)}
+ .rotuloLunar span{display:block}
+ #logotipo .subtitulo{font-size:clamp(17px,2.6svh,28px);margin:2.4svh 0 4svh}
  #iniciar{width:clamp(184px,46vw,290px);height:clamp(51px,7.4svh,80px);font-size:clamp(22px,3.3svh,34px)}
 }
 @media(max-aspect-ratio: 1/1) and (min-aspect-ratio: 2/3){
  #bosque{object-position:65% 40%;height:71%}
  #portada:after{background:linear-gradient(transparent 25%,#10102822 45%,#0e1028 71%,#211d42)}
- #tituloPortada span{display:inline;padding:0}
- #tituloPortada{font-size:min(13vw,9svh)}
- #logotipo p{margin:2svh 0 3.5svh}
+ .rotuloLunar span{display:inline;padding:0}
+ .rotuloLunar{font-size:min(13vw,9svh)}
+ #logotipo .subtitulo{margin:2svh 0 3.5svh}
 }
 @media(min-aspect-ratio: 2/1){
  #bosque{object-position:50% 57%}
  #logotipo{padding:12px 0 20px}
- #logotipo p{margin:3svh auto 5svh}
+ #logotipo .subtitulo{margin:3svh auto 5svh}
  .ornamento{margin-bottom:1svh}
  #iniciar{height:13svh;min-height:45px;font-size:5svh}
 }
@@ -857,33 +858,33 @@ body:has(#menuJuego[open]) #modal::backdrop{background:#11092130;backdrop-filter
 @media(min-aspect-ratio:1/1){
  #logotipo{padding:16px 0 21px}
  #logotipo .ornamento{max-height:10svh;margin-bottom:1.1svh}
- #tituloPortada{font-size:min(8.3vw,14.4svh)}
- #logotipo p{font-size:clamp(16px,min(2vw,3.2svh),30px);margin:2svh 0 3.4svh}
+ .rotuloLunar{font-size:min(8.3vw,14.4svh)}
+ #logotipo .subtitulo{font-size:clamp(16px,min(2vw,3.2svh),30px);margin:2svh 0 3.4svh}
 }
 @media(max-aspect-ratio:1/1){
  #portada #bosque{object-position:73% 41%;height:56%}
  #portada:after{background:linear-gradient(transparent 29%,#110e281a 38%,#10112a 56%,#201834)}
  #logotipo{padding:0 6px max(4svh,23px)}
- #tituloPortada{font-size:min(13vw,7.1svh)}
- #tituloPortada span{display:inline;padding:0}
- #logotipo p{margin:1.2svh auto 2.5svh;font-size:clamp(16px,2.4svh,25px)}
+ .rotuloLunar{font-size:min(13vw,7.1svh)}
+ .rotuloLunar span{display:inline;padding:0}
+ #logotipo .subtitulo{margin:1.2svh auto 2.5svh;font-size:clamp(16px,2.4svh,25px)}
  #logotipo .ornamento{width:35%;max-height:5.3svh;margin-bottom:.6svh}
  #opcionesInicio{width:min(69vw,326px)}
 }
 @media(max-height:640px) and (max-aspect-ratio:1/1){
  #logotipo{padding-bottom:18px}
  #logotipo .ornamento{display:none}
- #tituloPortada{font-size:min(12.5vw,7svh)}
+ .rotuloLunar{font-size:min(12.5vw,7svh)}
  #opcionesInicio{gap:8px}
  #opcionesInicio #iniciar{height:46px;min-height:44px;font-size:21px}
- #logotipo p{margin:7px 0 12px;font-size:16px}
+ #logotipo .subtitulo{margin:7px 0 12px;font-size:16px}
  .opcion-inicio{min-height:40px}
 }
 @media(max-height:510px) and (min-aspect-ratio:1/1){
  #logotipo .ornamento{display:none}
  #logotipo{padding:6px 0 10px;width:46%}
- #tituloPortada{font-size:min(9.6vw,13.1svh)}
- #logotipo p{font-size:15px;margin:6px auto 13px}
+ .rotuloLunar{font-size:min(9.6vw,13.1svh)}
+ #logotipo .subtitulo{font-size:15px;margin:6px auto 13px}
  #opcionesInicio{width:clamp(186px,29vw,254px);gap:7px}
  #opcionesInicio #iniciar,.opcion-inicio{height:38px;min-height:38px;font-size:15px}
  #opcionesInicio #iniciar{font-size:19px}
@@ -1101,7 +1102,7 @@ body:has(#menuJuego[open]) #modal::backdrop{background:#11092130;backdrop-filter
  .niveles button>span{font-size:13px}
 }
 
-/* El mapa de los faroles */
+/* Diario y menú de la botica */
 #opcionesInicio{width:min(82%,clamp(252px,23vw,390px));gap:clamp(7px,1.4svh,17px)}
 #opcionesInicio #iniciar{font-size:clamp(18px,min(2vw,3.05svh),31px);padding-inline:8px}
 #comoInicio{color:#ffefd3;font:italic 600 clamp(17px,2.3svh,23px) var(--serif);text-shadow:0 2px 4px #070312;padding:6px 4px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#e6ae639e}
@@ -1239,6 +1240,279 @@ body:has(#menuJuego[open]) #modal::backdrop{background:#11092130;backdrop-filter
 }
 #avisoSesion{background:#4b2542;border-bottom:1px solid var(--oro);text-align:center;padding:5px 12px;font-size:14px}
 #bitacora .metaRango{font:italic 16px/1.3 var(--serif);color:#f9e1bd;margin:7px 0}
+
+/* El taller conserva los colores de la botica y la tipografía de los capítulos. */
+.quieto *,.quieto *::before,.quieto *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.enPausa *{animation-play-state:paused!important}
+#auxiliares{display:flex;justify-content:center;gap:8px}
+#auxiliares button{font:600 clamp(13px,1.16vw,18px)/1.35 var(--serif);padding:7px 1px;color:#ffe9c4;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#d39d72;white-space:nowrap;text-shadow:0 2px 4px #0c0317}
+#opcionesInicio .opcion-inicio span{display:grid;line-height:1.18}
+#opcionesInicio .opcion-inicio small{display:block;font:400 clamp(12px,.88vw,16px)/1.4 'Segoe UI',sans-serif;color:#fff1d7}
+#portada.primera #opcionesInicio{width:min(86%,330px)}
+#portada.primera #iniciar{font-size:clamp(18px,2.95svh,26px)}
+#opcionesInicio #iniciar{white-space:normal}
+#omitir{width:auto;white-space:nowrap}
+#avisoSesion{position:relative;z-index:12}
+.regFila{padding:10px 12px;margin:8px 0;background:#15152877;border-left:3px solid #c59257;text-align:left;border-radius:6px}
+.regFila p,.regFila small,.privado{font:14px/1.45 'Segoe UI',sans-serif}
+.regFila small{display:block;color:var(--verde)}
+.regPremio,.consejoRango,.accesoRegistro{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px auto;flex-wrap:wrap}
+.regPremio b{font:700 22px var(--serif);color:var(--oro)}
+.regPremio img{width:68px;height:85px}
+.consejoRango img{width:94px;height:100px}
+.consejoRango p{max-width:430px;text-align:left}
+#expRango{margin-top:14px;color:var(--verde)}
+#aPedido:disabled{opacity:.5}
+.accesoRegistro button{height:36px}
+#aula{--bisel:#cf9652;--respira:clamp(12px,2.1svh,30px);isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:var(--respira);padding:var(--respira) clamp(16px,4vw,90px);position:relative;overflow-wrap:anywhere;background:linear-gradient(180deg,#100b23b8,transparent 24%,#100a2185 85%,#0f0b20ed),var(--interior) center/cover fixed}
+#aula::before{position:absolute;content:"";inset:0;z-index:-1;background:radial-gradient(ellipse at 40% 45%,transparent 30%,#09071f88)}
+.barraAula,.pieAula{display:flex;align-items:center;justify-content:center;gap:12px}
+.barraAula{width:min(100%,1220px)}
+.barraAula button,.pieAula button{font:600 15px/1.2 'Segoe UI',sans-serif;min-height:42px;min-width:44px;border:1px solid #deb676ab;border-radius:24px;padding:9px 16px;background:linear-gradient(#392742f5,#1d182df5);box-shadow:inset 0 0 0 3px #201826,0 3px 10px #100c1f80;color:var(--oro)}
+.barraAula #audioAula,.barraAula #salidaAula{padding:8px}
+#aula button:hover:enabled,#consulta button:hover{filter:brightness(1.18)}
+#aula button:disabled{opacity:.55}
+.caminoLuz{margin:auto;text-align:center;padding:7px 20px 11px;background:#170f29e6;border-radius:22px;border:1px solid #d1a261a6;min-width:32%;font-weight:600;color:var(--leche);font-size:15px}
+#luces{display:flex;gap:6px;justify-content:center;margin-top:7px}
+#luces i{width:12%;height:5px;background:#886789;border-radius:4px}
+#luces .actual{background:#ffe299;box-shadow:0 0 10px #ffc459}
+#luces .pasado{background:#81e2c7}
+#paginaAula{display:grid;grid-template-columns:minmax(230px,.79fr) minmax(0,1.75fr);align-items:center;gap:clamp(20px,3vw,55px);width:min(100%,1250px)}
+.narracionAula{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#retratoAula{width:100%;height:clamp(180px,40svh,450px);object-fit:contain;filter:drop-shadow(1px 6px 8px #16091a88);margin-bottom:-12px}
+.bocadillo{position:relative;background:radial-gradient(ellipse at 50% 10%,#fff1ce 22%,#f8daa7 89%,#e7b77a);padding:clamp(17px,1.6vw,26px);border:2px solid #754228;border-radius:21px;box-shadow:inset 0 0 0 4px #fad68b,inset 0 0 0 5px #ad6e3b,0 7px 22px #130a1e80;color:#3c2532;font:clamp(17px,1.36vw,23px)/1.37 var(--serif)}
+.bocadillo b{display:block;color:#8a4323;font:bold 1.15em/1.2 var(--serif);margin-bottom:7px}
+.tapete{min-width:0;position:relative;padding:clamp(23px,3.9svh,53px) clamp(20px,3vw,48px);text-align:center;border:2px solid #eeb86a;border-radius:32px;background:radial-gradient(ellipse at 50% 14%,#21404c,#1a263e 55%,#17142d);box-shadow:0 0 0 5px #341929,0 0 0 7px #b17a45,0 18px 55px #0d051cc2,inset 0 0 0 5px #231934,inset 0 0 0 6px #ae754c,inset 0 0 30px #0b101e;}
+.tapete:before,.tapete:after{content:'✦';color:#f5cc7d;font-size:25px;position:absolute;top:13px;left:21px}
+.tapete:after{left:auto;right:21px}
+#titAula,#titConsulta{color:var(--oro);font:700 clamp(24px,2.45vw,40px)/1.1 var(--serif);text-wrap:balance;outline:0;padding:0 20px}
+.piezasAula{display:grid;justify-items:center;align-items:center;gap:clamp(8px,1.7svh,19px);margin-top:var(--respira);grid-template-columns:minmax(0,1fr)}
+.notaAula{font:clamp(16px,1.39vw,22px)/1.42 'Segoe UI',sans-serif;text-wrap:pretty}
+.igualAula{font:600 clamp(26px,min(4.3svh,3vw),42px)/1.2 var(--serif);letter-spacing:.02em;color:#fff3d4;max-width:100%;overflow-wrap:anywhere}
+.igualAula i{color:#94efdb}
+.igualAula strong{color:#ffcd82}
+.igualAula+.igualAula{color:#a7f4d6}
+#platosAula{width:100%}
+.balanzaAlba{width:100%;max-width:610px;height:auto;max-height:31svh;display:block;margin:auto;font-family:var(--serif);filter:drop-shadow(0 6px 6px #06081788)}
+#repasoBalanza .balanzaAlba{max-height:16svh}
+.destelloAula{filter:drop-shadow(0 0 7px #ffff9b) brightness(1.45)}
+.opcionesAula,.accionesAula,.partes,.miembros,.dosisAula{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center}
+.miembros{gap:8px 30px;font:600 17px var(--serif);color:#ffdea1}
+.partes button,.dosisAula button{color:#fff3ce;border:1px solid #9d836b;background:#16162c;border-radius:10px;min-width:56px;height:48px;font:700 24px var(--serif)}
+.partes button[aria-pressed=true],.dosisAula button[aria-pressed=true],.fichasAula button[aria-pressed=true]{border-color:#9bffe3;box-shadow:inset 0 0 0 2px #82e9c9,0 0 14px #4fd3c955;background:linear-gradient(#195b61,#183846);color:#b6ffde}
+.siguienteAula{margin-top:clamp(14px,2.8svh,30px)}
+#aula .primario,#consulta .primario{padding:9px 24px;min-height:48px;max-width:100%;font-size:18px;line-height:1.25}
+#aula .secun,#consulta .secun{font:600 16px/1.25 'Segoe UI',sans-serif;min-height:44px;height:auto;padding:10px 18px;max-width:100%;color:#ffe9c0}
+#respuestaAula:not(:empty){color:#9ae8d0;font-weight:600;margin-top:14px;line-height:1.4;text-wrap:pretty}
+#respuestaAula.fallo{color:#ffccab}
+.artePrincipal{height:clamp(150px,27svh,310px);width:80%;filter:drop-shadow(0 5px 25px #4dfcf476);animation:latidoAula 3.4s ease-in-out infinite alternate}
+.farolAula{filter:drop-shadow(0 3px 24px #ffe88888)}
+@keyframes latidoAula{to{transform:translateY(-7px) rotate(-2deg)}}
+.arteEnsayo{height:18svh;width:60%}
+#consulta{width:min(94vw,740px);max-width:740px;max-height:91svh;border-radius:23px}
+#hojaConsulta{padding:28px 22px;text-align:center;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#consulta .botones{margin:0;gap:9px}
+#consulta .igualAula{font-size:clamp(19px,4vw,26px)}
+#aula .guiaUtiles{text-align:left;width:100%}
+#aula .guiaUtiles div{font-size:16px;border-bottom:1px solid #f5e8af3b;padding:6px}
+#aula .guiaUtiles img{width:25%;height:clamp(50px,9svh,80px)}
+.mesaAula{width:100%}
+.contenedores{display:flex;flex-wrap:wrap;gap:14px}
+.contenedores>div{flex:1 1 220px}
+.contenedores h3{justify-content:center;margin:0 0 10px;color:#f7d999;font:600 18px var(--serif)}
+.fichasAula{display:flex;justify-content:center;gap:6px}
+.fichasAula button{flex:1;max-width:96px;min-width:0;position:relative;display:grid;justify-items:center;grid-template-columns:minmax(0,1fr);gap:3px;border:1px solid #c3915a;border-radius:13px;background:linear-gradient(#443352,#221a38);padding:7px 1px 5px;box-shadow:0 3px 0 #110e21;color:#ffe196}
+.fichasAula img{width:88%;height:clamp(42px,8svh,94px);filter:drop-shadow(0 3px 2px #15092066)}
+.fichasAula small{font:600 clamp(11px,1vw,16px)/1.2 'Segoe UI',sans-serif;max-width:100%;color:#fff4d3}
+.fichasAula [data-num] small{font:bold 19px/1.1 var(--serif);overflow-wrap:anywhere}
+.fichasAula b{position:absolute;left:-2px;top:-5px;background:#21162e;border:1px solid #c09260;border-radius:50%;width:24px;line-height:22px;font-size:20px;z-index:1}
+.fichasAula .sugerido,.accionesAula .sugerido{outline:3px solid #ffd472;outline-offset:2px;box-shadow:0 0 20px #ffb74399}
+#prevAula{margin:14px auto;padding:10px 4px;background:#0b142b88;color:#94edda;border-radius:9px;min-height:43px;font:600 clamp(16px,1.45vw,22px)/1.2 var(--serif);font-variant-numeric:lining-nums}
+.dobleTiza{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dobleTiza>div{background:#10172c99;border:1px solid #827655;border-radius:14px;padding:8px}
+.dobleTiza b{color:var(--oro);display:block;margin-bottom:7px}
+.dobleTiza .igualAula,#consulta .dobleTiza .igualAula{font:normal clamp(18px,1.5vw,26px)/1.32 var(--serif);color:#fff5d5}
+.dobleTiza .igualAula:last-child{color:#90f1d4;font-weight:700}
+.cartasNilo{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1vw,16px);width:100%;font:700 22px var(--serif)}
+.sobreNilo,.selloNilo{display:grid;justify-items:center;align-items:center;width:18%;max-width:90px;aspect-ratio:4/5;color:#6c3429;background:radial-gradient(#fff8d8,#e0ac66);border:2px solid #fed785;border-radius:10px;box-shadow:inset 0 0 0 3px #935233,0 4px 12px #090c22;font:italic 700 clamp(23px,2.6vw,36px) var(--serif)}
+.sobreNilo span{display:block}
+.sobreNilo:first-child{transform:rotate(-8deg)}.sobreNilo:nth-child(3){transform:rotate(8deg)}
+.selloNilo{aspect-ratio:1;border-radius:50%;font:600 clamp(14px,1.6vw,24px) var(--serif);background:radial-gradient(#ad452f,#62182e);color:#ffdc81;align-content:center}
+.selloNilo small{font-size:13px}
+.encendidas .sobreNilo{box-shadow:0 0 24px #ffc24588,inset 0 0 0 3px #a46220;font:600 clamp(14px,1.65vw,24px) var(--serif)}
+.medallaLuz{display:grid;place-items:center;width:clamp(100px,20svh,190px);aspect-ratio:1;background:radial-gradient(#ffe8a5 1%,#456358 48%,#153843 70%);border:4px double #ffd37b;border-radius:50%;box-shadow:0 0 45px #ffae4580,inset 0 0 16px #fdc264}
+.medallaLuz img{width:83%;height:100%;max-height:22svh}
+
+@media(max-width:1050px) and (min-width:861px){
+ #paginaAula{grid-template-columns:230px minmax(0,1fr)}
+ #aula{padding-inline:2vw}
+ .contenedores{flex-direction:column}
+ .contenedores>div{flex:auto}
+ .fichasAula img{height:48px}
+ #retratoAula{height:235px}
+}
+@media(max-width:860px){
+ #aula{padding:16px 20px;--respira:14px;background-attachment:scroll}
+ #paginaAula{grid-template-columns:minmax(0,1fr);gap:10px}
+ .narracionAula{flex-direction:row;gap:10px}
+ #retratoAula{height:clamp(104px,19svh,180px);width:24%;margin-bottom:0}
+ .bocadillo{font-size:18px;flex:1}
+ .bocadillo b{display:inline;margin-right:.4em;font-size:1em}
+ .bocadillo p{display:inline}
+ .tapete{padding:22px 18px}
+ #titAula,#titConsulta{font-size:26px}
+ .balanzaAlba{max-height:25svh}
+ .pieAula,.barraAula{gap:7px}
+ .pieAula button,.barraAula button{padding:7px 11px}
+ .fichasAula small{font-size:12px}
+ .dobleTiza .igualAula{font-size:20px}
+}
+@media(max-width:600px){
+ #aula{padding:9px 11px 12px;--respira:10px}
+ .barraAula,.pieAula{gap:4px;width:100%}
+ .pieAula{flex-wrap:wrap}
+ .pieAula button,.barraAula button{min-width:34px;min-height:36px;font-size:13px;padding:6px 9px}
+ .barraAula #pausarAula span{display:none}
+ .caminoLuz{flex:1;padding:4px 2px 6px;font-size:12px}
+ #luces{margin-top:4px;gap:3px}
+ #luces i{height:3px}
+ #retratoAula{height:94px;width:20%;max-width:96px}
+ .bocadillo{font:16px/1.2 var(--serif);padding:12px;border-radius:14px}
+ .narracionAula{gap:3px}
+ .tapete{padding:17px 11px;border-radius:20px;box-shadow:0 0 0 2px #32192a,0 0 0 3px #b4874b,inset 0 0 0 3px #241932,inset 0 0 0 4px #b58554}
+ .tapete:before,.tapete:after{font-size:16px;left:12px}
+ .tapete:after{left:auto;right:12px}
+ #titAula,#titConsulta{font-size:21px;padding-inline:13px}
+ .piezasAula,.accionesAula,.partes,.opcionesAula{gap:7px}
+ .partes button{min-width:36px;padding:1px 6px;height:39px;font-size:20px}
+ .miembros{font-size:14px;gap:3px 12px}
+ .notaAula{font-size:15px;line-height:1.25}
+ .igualAula{font-size:24px}
+ #aula .primario,#consulta .primario{min-height:41px;padding:7px 14px;font-size:16px}
+ #aula .secun,#consulta .secun{min-height:39px;padding:7px 10px;font-size:14px}
+ #aula .guiaUtiles div{padding:3px;gap:3px;font-size:13px}
+ #aula .guiaUtiles img{height:40px}
+ #respuestaAula:not(:empty){margin-top:7px;font-size:14px}
+ .contenedores{flex-direction:column;gap:9px}
+ .contenedores>div{flex:auto}
+ .contenedores h3{font-size:15px;margin-bottom:7px}
+ .fichasAula button{gap:1px;padding:5px 1px}
+ .fichasAula img{height:clamp(32px,6svh,60px)}
+ .fichasAula [data-num] small{font-size:17px}
+ .fichasAula b{width:20px;font-size:16px;line-height:18px}
+ #prevAula{margin:9px auto;padding:7px;min-height:32px;font-size:15px}
+ .siguienteAula{margin-top:12px}
+ .dobleTiza{grid-template-columns:1fr;gap:5px}
+ .dobleTiza>div{padding:5px;border-radius:9px}
+ .dobleTiza b{font-size:13px;margin:0}
+ .dobleTiza .igualAula,#consulta .dobleTiza .igualAula{font-size:17px;line-height:1.18}
+ .artePrincipal{height:19svh}
+ .arteEnsayo{height:11svh}
+ #hojaConsulta{padding:18px 11px}
+ #opcionesInicio .opcion-inicio small{display:none}
+ #portada.primera #opcionesInicio{width:min(83vw,300px)}
+ .accesoRegistro{gap:6px}
+ .accesoRegistro button{padding:5px 9px;font-size:13px}
+}
+@media(max-width:380px),(max-width:600px) and (max-height:690px){
+ #aula{--respira:8px;padding:6px 9px 8px}
+ .pieAula button{font-size:12px;min-height:34px;padding:5px 6px}
+ #paginaAula{gap:5px}
+ #retratoAula{height:64px;width:15%}
+ .bocadillo{font-size:14px;padding:9px}
+ .tapete{padding:12px 9px}
+ #titAula{font-size:19px}
+ .contenedores h3{font-size:14px;margin-bottom:4px}
+ .fichasAula{gap:4px}
+ .fichasAula small{font-size:11px;letter-spacing:-.25px}
+ .fichasAula img{height:28px}
+ .fichasAula [data-num] img{height:22px}
+ .fichasAula button{padding-block:3px}
+ .siguienteAula{margin-top:9px}
+ #prevAula{margin:7px 0;padding:4px;min-height:27px}
+ .opcionesAula,.partes,.piezasAula{gap:5px}
+ .notaAula{font-size:14px}
+ #aula .primario,#aula .secun{min-height:35px;padding:6px 10px}
+ .igualAula{font-size:21px}
+ .caminoLuz{font-size:11px}
+ .dobleTiza .igualAula{font-size:15px}
+ .dobleTiza>div{padding:2px}
+}
+@media(max-height:500px) and (min-width:601px){
+ #aula{--respira:6px;padding:5px 12px}
+ #paginaAula{grid-template-columns:29% minmax(0,1fr);gap:12px}
+ .narracionAula{flex-direction:column;gap:0}
+ .bocadillo{font:14px/1.15 var(--serif);padding:10px 11px}
+ .bocadillo b,.bocadillo p{display:inline;margin-right:3px;font-size:14px}
+ #retratoAula{width:95%;height:clamp(65px,24svh,124px);margin-bottom:0}
+ .barraAula,.pieAula{gap:7px}
+ .barraAula button,.pieAula button{font-size:13px;min-height:31px;padding:3px 10px}
+ .barraAula #audioAula,.barraAula #salidaAula{padding:3px}
+ .caminoLuz{font-size:12px;padding:3px 20px}
+ #luces{margin:3px 0}
+ #luces i{height:3px}
+ .tapete{padding:10px 11px;border-radius:19px;box-shadow:0 0 0 2px #391e30}
+ .tapete:before,.tapete:after{font-size:15px;top:9px}
+ #titAula{font-size:18px}
+ .piezasAula,.opcionesAula,.partes,.miembros,.accionesAula,.dosisAula{gap:5px}
+ .notaAula,.miembros,#respuestaAula:not(:empty){font-size:13px;line-height:1.24}
+ .siguienteAula{margin-top:6px}
+ #aula .primario,#aula .secun{min-height:34px;padding:4px 10px;font-size:14px}
+ .balanzaAlba{max-height:27svh}
+ .igualAula{font-size:19px}
+ .contenedores{gap:8px;flex-direction:row}
+ .contenedores>div{flex:1 1 0;min-width:0}
+ .contenedores h3{font-size:13px;margin-bottom:6px}
+ .fichasAula{gap:3px}
+ .fichasAula b{font-size:14px;width:16px;line-height:14px}
+ .fichasAula img{height:30px}
+ .fichasAula button{padding:1px;gap:0}
+ .fichasAula small{font-size:10px;letter-spacing:-.5px}
+ .fichasAula [data-util] small{display:none}
+ .fichasAula [data-num] small{font-size:13px}
+ #prevAula{margin:5px 0;min-height:20px;font-size:14px;padding:4px}
+ .partes button,.dosisAula button{height:32px;font-size:16px;min-width:35px}
+ .dobleTiza>div{padding:3px}
+ .dobleTiza b,.dobleTiza .igualAula{font-size:14px;margin:0;line-height:1.08}
+ #aula .guiaUtiles div{font-size:12px;padding:2px}
+ #aula .guiaUtiles img{height:37px}
+ .sobreNilo,.selloNilo{width:11%;font-size:15px}
+ .selloNilo small{font-size:10px}
+ .opcion-inicio small{display:none!important}
+ #auxiliares button{font-size:12px}
+}
+
+.armarPedido{width:100%;display:grid;gap:6px}
+.armarPedido .sobreNilo{max-width:62px}
+.armarPedido .selloNilo{max-width:64px}
+@media(max-width:380px),(max-width:600px) and (max-height:690px){
+ #paginaAula[data-tarea="17"] .dobleTiza{grid-template-columns:1fr 1fr}
+ #paginaAula[data-tarea="17"] .dobleTiza b{font-size:11px}
+ #paginaAula[data-tarea="17"] .dobleTiza .igualAula{font-size:14px;letter-spacing:-.25px}
+ #paginaAula[data-tarea="17"] .cartasNilo{display:none}
+ #paginaAula[data-tarea="17"] #titAula{font-size:17px}
+ .fichasAula button{min-height:43px}
+}
+@media(max-height:500px) and (min-width:601px){
+ #paginaAula[data-tarea="17"] .cartasNilo{display:none}
+ .fichasAula [data-util] img{height:43px}
+}
+
+.gotaCarta{display:inline-block;margin:0 .1em;width:.58em;height:.58em;transform:rotate(-45deg);border-radius:55% 10% 55% 55%;border:1px solid #964b21;background:radial-gradient(circle at 43% 25%,#fff9b3 5%,#ffb52c 50%,#d65a0b);box-shadow:0 0 5px #fff0ac}
+.selloNilo .gotaCarta{border-color:#ffd67d}
+.armarPedido .selloNilo small{font-size:12px}
+#aula .sugerido:focus-visible{outline-color:#99fcff}
+#paginaAula[data-tarea="18"] .dosisAula button,#paginaAula[data-tarea="23"] .dosisAula button{min-width:45px}
+
+/* Mantiene el nombre completo en el encabezado y la pausa. */
+#logotipo .subtitulo{white-space:nowrap;gap:.52em}
+#logotipo .subtitulo:before,#logotipo .subtitulo:after{width:1.4em}
+#menuJuego .firma-pausa{font:italic 600 clamp(13px,1.95svh,19px)/1.2 var(--serif);text-transform:none;letter-spacing:normal;text-indent:0;text-wrap:balance}
+.paginaHistoria header span{text-wrap:balance}
+@media (max-width:440px){
+ #logotipo .subtitulo{font-size:clamp(16px,4.95vw,21px)}
+ .rotuloLunar{font-size:min(12.3vw,7svh)}
+}
 </style>
 </head>
 <body>
@@ -1266,41 +1540,39 @@ body:has(#menuJuego[open]) #modal::backdrop{background:#11092130;backdrop-filter
      <use href="#brillo" transform="translate(182 13) scale(.42)"/>
     </g>
    </svg>
-   <h1 id="tituloPortada"><span>Botica</span> <span>Lunar</span></h1>
-   <p>El mapa de los faroles</p>
+   <h1 id="tituloPortada"><span class="rotuloLunar"><span>Botica</span> <span>Lunar:</span></span> <em class="subtitulo">El arte de las ecuaciones.</em></h1>
    <nav id="opcionesInicio" aria-label="Menú de inicio">
-   <button id="iniciar" class="primario"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 4Q4 1 7 3L17 9Q19 10 17 11L7 17Q4 19 4 16Z"/></svg><span id="textoHistoria">Modo historia</span></button>
-   <button id="aprender" class="opcion-inicio"><img data-arte="libro" alt="">Aprender y practicar</button>
-   <button id="retos" class="opcion-inicio"><img data-arte="farol" alt="">Retos</button>
-   <button id="comoInicio">Cómo jugar</button>
+   <button id="iniciar" class="primario"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 4Q4 1 7 3L17 9Q19 10 17 11L7 17Q4 19 4 16Z"/></svg><span id="textoHistoria">Comenzar</span></button>
+   <button hidden id="retos" class="opcion-inicio" title="Compite por rango y supera tu récord"><img data-arte="farol" alt=""><span>Retos<small>Compite y supera tu récord</small></span></button>
+   <button hidden id="aprender" class="opcion-inicio" title="Aprende a tu ritmo y ensaya sin perder vidas"><img data-arte="libro" alt=""><span>Práctica<small>Ensaya sin perder vidas</small></span></button>
+   <div hidden id="auxiliares"><button id="comoInicio">Cómo jugar</button><button id="ajustes">Configuración</button></div>
    </nav>
   </div>
  </section>
  <div id="viajeEntrada" hidden aria-label="Entrando en la botica">
   <canvas id="umbral" aria-hidden="true"></canvas>
-  <button id="omitir" class="secun">Omitir</button>
+  <button id="omitir" class="secun">Omitir animación</button>
  </div>
- <section id="prologo" aria-label="Tutorial de alquimia" hidden>
-  <button class="redondo" id="casaIntro" aria-label="Volver al menú" title="Volver al menú"></button>
-  <div id="escena">
-   <canvas id="maestro" width="840" height="840" role="img" aria-label="Alba, un búho anciano de plumas blancas y gafas redondas, sostiene una poción"></canvas>
-   <div id="dialogo">
-    <div class="cabecera-dialogo"><div><h2>Maestro Alba</h2><p>Antiguo maestro de alquimia</p></div>
-     <button id="repetirVoz" title="Volver a escuchar" aria-label="Volver a escuchar al maestro" class="redondo"></button>
-    </div>
-    <p id="textoAlba" aria-live="polite"></p><div id="muestra"></div>
-    <div class="navegar-dialogo">
-     <button id="anterior" aria-label="Diálogo anterior" class="redondo"></button>
-     <div id="paginas"></div>
-     <button id="siguiente" class="primario"></button>
-    </div>
-   </div>
-  </div>
- </section>
 </div>
+<section id="aula" hidden aria-label="Aprendizaje con Alba">
+ <header class="barraAula">
+  <button id="salidaAula" aria-label="Volver a la portada" title="Inicio"></button>
+  <div class="caminoLuz"><span id="contadorAula"></span><div id="luces"></div></div>
+  <button id="audioAula" aria-label="Sonido"></button>
+  <button id="pausarAula" aria-label="Pausa">Ⅱ <span>Pausa</span></button>
+ </header>
+ <div id="paginaAula"></div>
+ <nav class="pieAula" aria-label="Controles de la guía">
+  <button id="atrasAula">‹ Atrás</button>
+  <button id="repetirAula">↻ Repetir explicación</button>
+  <button id="pistaAula">Pista</button>
+  <button id="pizarraAula">Pizarra</button>
+ </nav>
+</section>
+<dialog id="consulta" aria-labelledby="titConsulta"><div id="hojaConsulta"></div></dialog>
 <section id="cuento" aria-labelledby="tituloCapitulo" hidden>
  <div class="paginaHistoria">
-  <header><button class="secun" id="salirCuento">Inicio</button><span>El mapa de los faroles</span><button class="redondo" id="audioCuento" aria-label="Sonido"></button></header>
+  <header><button class="secun" id="salirCuento">Inicio</button><span>Botica Lunar: El arte de las ecuaciones.</span><button class="redondo" id="audioCuento" aria-label="Sonido"></button></header>
   <div id="escenaLibro">
    <div id="ilustracion"><div id="lamina" role="img"></div><div id="orla"></div></div>
    <article id="paginaTexto">
@@ -1314,7 +1586,7 @@ body:has(#menuJuego[open]) #modal::backdrop{background:#11092130;backdrop-filter
  </div>
 </section>
 <div id="juego" hidden>
-<main aria-label="Botica Lunar">
+<main aria-label="Botica Lunar: El arte de las ecuaciones.">
  <section id="tienda" aria-label="Cliente en el mostrador">
   <div id="vapor" aria-hidden="true"></div>
   <img id="retrato" alt="">
@@ -1409,7 +1681,7 @@ body:has(#menuJuego[open]) #modal::backdrop{background:#11092130;backdrop-filter
     <circle cx="183" cy="37" r="2.1"/>
    </g>
   </svg>
-  <div class="firma-pausa">Botica Lunar</div>
+  <div class="firma-pausa">Botica Lunar: El arte de las ecuaciones.</div>
   <h2 id="tituloMenu">Pausa</h2>
   <div id="sellos" aria-live="polite"></div>
   <button id="cerrarMenu" class="primario" autofocus>
@@ -1780,7 +2052,8 @@ function pasoLibre(m,id,accion,indice){
    m.pasos[sig]={eq,opciones,pista,libre:true,anterior:escrito?null:n}
   }
   return {signo:escrito?'=':signo,n:escrito?'':n,sig,razon,libre:true,escrito,desplegado:misma}
- }catch{
+ }catch(error){
+  if(error.message==='No se puede dividir entre cero.')return {aviso:error.message+' Corrige la fracción. Conservas tus vidas.'}
   return {aviso:'Revisa la escritura. Usa una igualdad lineal con x, números, fracciones y paréntesis. Conservas tus vidas.'}
  }
 }
@@ -1820,6 +2093,114 @@ function caminoDistinto(m,hist){
 }
 
 
+// El único permiso de entrada se obtiene al verificar la misión autónoma.
+const abierto=()=>datos.tutorial===true
+const numeroSeguro=n=>Number.isSafeInteger(n)&&n>=0?n:0
+const indicadores=['intentos','errores','pistas','resueltas','comprobadas','ayudas']
+const acumulado=o=>Object.fromEntries(indicadores.map(k=>[k,numeroSeguro(o?.[k])]))
+const actividadValida=k=>typeof k==='string'&&/^(?:[NRMUT]|[HPCD][1-5]-(?:[1-9]|1[01]))$/.test(k)
+function limpiarRegistro(o){
+ const resumen={}
+ for(const [k,v] of Object.entries(o?.resumen||{}))if(actividadValida(k))resumen[k]=acumulado(v)
+ const ultimos=Array.isArray(o?.ultimos)?o.ultimos.filter(u=>actividadValida(u?.k)&&numeroSeguro(u?.n)).slice(0,32).map(u=>({
+  k:u.k,n:u.n,...acumulado(u),estado:['En curso','Completado','Interrumpido','Sin vidas'].includes(u.estado)?u.estado:'Interrumpido'
+ })):[]
+ return {resumen,ultimos,secuencia:Math.max(numeroSeguro(o?.secuencia),...ultimos.map(u=>u.n))}
+}
+function leerAvance(copia,d,migrando){
+ copia.tutorial=!migrando&&d.tutorial===true&&d.insignia===true
+ copia.insignia=copia.tutorial
+ copia.reducir=d.reducir===true
+ copia.vistos=grados.map((_,i)=>!migrando&&d.vistos?.[i]===true)
+ copia.aprendizaje=limpiarRegistro(!migrando&&d.aprendizaje)
+ copia.primera=copia.tutorial&&d.primera?acumulado(d.primera):null
+ copia.migrado=migrando||d.migrado===true
+ copia.ruta=!migrando&&d.ruta&&typeof d.ruta==='object'?d.ruta:null
+ copia.practicaPendiente=!migrando&&d.practicaPendiente&&typeof d.practicaPendiente==='object'?d.practicaPendiente:null
+ if(!copia.tutorial){
+  for(const c of copia.cursos)for(const j of c.jugadores){
+   const p=j.serie.pendiente
+   if(p&&!Number.isFinite(p.pausa))p.pausa=Date.now()
+  }
+ }
+}
+function liberarTiempo(){
+ for(const c of datos.cursos)for(const j of c.jugadores){
+  const p=j.serie.pendiente
+  if(p&&Number.isFinite(p.pausa)){
+   p.inicio+=Math.max(0,Date.now()-p.pausa)
+   delete p.pausa
+  }
+ }
+}
+function registrarIntento(k,n=0){
+ const r=datos.aprendizaje
+ let t=r.ultimos.find(u=>u.k===k&&u.n===n&&u.estado==='En curso')
+ if(t)return t.n
+ const fila=r.resumen[k]??=acumulado()
+ t={n:++r.secuencia,k,...acumulado(),intentos:1,estado:'En curso'}
+ if(!n)fila.intentos++
+ else if(!fila.intentos)fila.intentos=1
+ r.ultimos.unshift(t)
+ r.ultimos.length=Math.min(32,r.ultimos.length)
+ return t.n
+}
+function registrarDato(n,campo){
+ const r=datos.aprendizaje,t=r.ultimos.find(u=>u.n===n)
+ if(!t||t.estado!=='En curso')return
+ if(indicadores.includes(campo)){
+  if(['resueltas','comprobadas'].includes(campo)&&t[campo])return
+  t[campo]++;r.resumen[t.k][campo]++
+ }else t.estado=campo
+ guardar()
+}
+function nombreActividad(k){
+ const nombres={N:'Nilo · primera guía',R:'Nilo · repaso',M:'Misión individual · primera vez',U:'Misión individual · repaso',T:'Taller inicial'}
+ if(nombres[k])return nombres[k]
+ const [modoGrado,n]=k.split('-'),g=Number(modoGrado[1])
+ if(k[0]==='C')return 'Lección · '+lecciones[n-1]?.titulo
+ return ({H:'Historia',P:'Práctica',D:'Retos'}[k[0]])+' · '+nombreRango(g)+' · '+(k[0]==='P'?posicionPractica(g,+n-1)+1:n)
+}
+function miAprendizaje(){
+ const r=datos.aprendizaje
+ const linea=(k,t,sub)=>'<div class="regFila"><b>'+nombreActividad(k)+'</b><small>'+sub+'</small><p>'+t.errores+' errores · '+t.pistas+' pistas · '+t.ayudas+' ayudas</p><p>Resueltas '+t.resueltas+' · Comprobadas '+t.comprobadas+'</p></div>'
+ const primera=datos.primera
+ const medalla=primera?'<div class="regPremio"><img alt="" src="'+ARTE.farol+'"><div><b>Aprendiz de la Botica Lunar</b><p>Primera misión · '+(primera.pistas?'Con pistas':'Sin pistas')+' · '+primera.errores+' errores</p></div></div>':''
+ paginaInicial('Mi aprendizaje',medalla+'<p class="privado">Este navegador puede ser compartido. Aquí se cuentan actividades, sin nombres, notas ni textos de «Mi paso».</p><div class="botones"><button class="secun" data-tab="lecciones">Volver a Práctica</button></div><details class="reglas"><summary>Totales por actividad</summary>'+
+ Object.entries(r.resumen).map(([k,t])=>linea(k,t,t.intentos+' intentos')).join('')+'</details><h3>Últimos intentos</h3>'+
+ r.ultimos.map(t=>linea(t.k,t,t.estado+' · '+(t.pistas?'Con pistas':'Sin pistas'))).join(''))
+}
+let registroMesa=0
+function iniciarContador(){
+ const n=m.clase?leccionActual:m.familia
+ const k=(m.clase?'C':esHistoria()?'H':compite()?'D':'P')+m.grado+'-'+(n+1)
+ if(conVidas()){
+  registroMesa=intento.reg=registrarIntento(k,intento.reg)
+ }else{
+  const p=datos.practicaPendiente
+  if(p&&p.k!==k)registrarDato(p.reg,'Interrumpido')
+  registroMesa=registrarIntento(k,p?.k===k?numeroSeguro(p.reg):0)
+  datos.practicaPendiente={k,reg:registroMesa}
+ }
+ guardar()
+}
+function salirPractica(){
+ if(datos.practicaPendiente){
+  registrarDato(datos.practicaPendiente.reg,'Interrumpido')
+  datos.practicaPendiente=null;guardar()
+ }
+}
+function movimientoMinimo(){
+ document.documentElement.classList.toggle('quieto',movimientoReducido.matches)
+}
+const ordenPractica=[
+ [1,2,3,4,6,5,8,7,9,10,11],[1,2,3,4,5,6,8,7,9,10,11],
+ [1,2,4,5,6,3,10,7,9,8,11],[1,5,11,9,2,3,7,8,4,6,10],[7,9,3,1,2,5,6,8,10,4,11]
+]
+const posicionPractica=(g,f)=>ordenPractica[g-1].indexOf(f+1)
+const proximaPractica=()=>ordenPractica[m.grado-1][posicionPractica(m.grado,m.familia)+1]-1
+
+
 let modo='practica',leccionActual=0
 const esHistoria=()=>modo==='historia'
 const compite=()=>modo==='reto'
@@ -1831,8 +2212,10 @@ const progresoVacio=()=>({total:0,grado:1,rangoReto:1,alias:'Aprendiz',cursos:gr
 const nombreSeguro=s=>String(s||'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim().replace(/\s+/g,' ').slice(0,16)
 function cargarDatos(){
  const copia=progresoVacio()
+ leerAvance(copia,{},false)
  try{
-  const d=JSON.parse(localStorage.getItem(clave))
+  const actual=localStorage.getItem(clave),migrando=actual===null
+  const d=JSON.parse(migrando?localStorage.getItem('boticaLunar.v10'):actual)
   if(!d)return copia
   const valido=n=>Number.isInteger(n)&&n>=1&&n<=5
   const pendiente=p=>Array.isArray(p?.camino)&&Number.isFinite(p.inicio)&&Number.isInteger(p.errores)&&p.errores>=0&&p.errores<=6?p:null
@@ -1840,8 +2223,8 @@ function cargarDatos(){
   if(valido(d.grado))copia.grado=d.grado
   if(valido(d.rangoReto))copia.rangoReto=d.rangoReto
   copia.alias=nombreSeguro(d.alias)||'Aprendiz'
-  copia.tutorial=!!d.tutorial
-  copia.clases=copia.clases.map((_,i)=>!!d.clases?.[i])
+
+  copia.clases=copia.clases.map((_,i)=>d.clases?.[i]===true)
   const h=d.historia
   if(Number.isInteger(h?.hechos)&&h.hechos>=0&&h.hechos<=11)copia.historia={empezada:!!h.empezada,hechos:h.hechos,pendiente:h.hechos<11?pendiente(h.pendiente):null}
   for(const [i,c] of copia.cursos.entries()){
@@ -1858,6 +2241,7 @@ function cargarDatos(){
     c.jugadores.push({nombre,serie:s,record})
    }
   }
+  leerAvance(copia,d,migrando)
  }catch{}
  return copia
 }
@@ -1866,7 +2250,9 @@ const porNombre=(grado,alias)=>datos.cursos[grado-1].jugadores.find(j=>j.nombre.
 const jugadorActual=()=>porNombre(datos.rangoReto,datos.alias)
 const serieActual=()=>esHistoria()?datos.historia:jugadorActual().serie
 function registrarEntrega(){
- if(ganado||sinVidas())return
+ if(ganado||sinVidas()||!abierto()||m.guia)return
+ registrarDato(registroMesa,'comprobadas');registrarDato(registroMesa,'Completado')
+ if(!conVidas())datos.practicaPendiente=null
  if(m.clase){
   datos.clases[leccionActual]=true
   ganado=true;guardar();pintarBitacora()
@@ -1874,14 +2260,12 @@ function registrarEntrega(){
   return resultadoPractica()
  }
  puntuarEntrega()
- if(m.guia){datos.tutorial=true;tutorialEnCurso=false;hablar(8,6)}
- else if(esHistoria()){datos.historia.hechos=m.familia+1;datos.historia.pendiente=null}
+ if(esHistoria()){datos.historia.hechos=m.familia+1;datos.historia.pendiente=null}
  else if(!compite())cursoActual().hechos[m.familia]=true
  ganado=true
  if(!m.guia)datos.total++
  guardar();logros();chispa();campana([523,659,784,1047])
  pintarPizarra();pintarBitacora()
- if(m.guia)return despedida()
  if(m.alternativa){
   const segunda=resultado?.supero||resultado?.final?[13]:[]
   hablar(m.anfitrion?13:9+m.persona,...segunda)
@@ -1892,7 +2276,7 @@ function registrarEntrega(){
 }
 function resultadoPractica(){
  if(m.clase)return abrir('¡Lección completada!', '<p>'+lecciones[leccionActual].titulo+'</p><div class="ecu">'+formato(m.prueba)+'</div><p>Al sustituir x por '+m.res+', ambos lados valen '+m.comun+'.</p><div class="botones">'+boton('verProceso','Ver pizarra')+boton('niveles','Otra lección')+boton('practicar','Practicar',true)+boton('menu','Inicio')+'</div>',true)
- const mas=m.familia<cantidadNiveles-1?boton('siguiente','Siguiente nivel',true):''
+ const mas=Number.isInteger(proximaPractica())?boton('siguiente','Siguiente práctica',true):''
  abrir('¡Poción entregada!',(m.alternativa?reaccion():'<p>'+clientes[m.persona][1]+' recibió su pedido. ¡Bien hecho!</p>')+'<div class="ecu">'+formato(m.prueba)+'</div><p>x = '+m.res+'</p><div class="botones">'+boton('verProceso','Ver pizarra')+boton('practicar','Prácticas')+mas+boton('menu','Inicio')+'</div>',true)
  if(m.alternativa)pintarReaccion(9+m.persona)
 }
@@ -1952,9 +2336,13 @@ function formato(v){
 }
 const ingredientes=['menta','amatista','seta','sol','pluma','mora']
 const etiquetas=['Menta lunar','Amatista','Seta roja','Flor de sol','Pluma azul','Mora silvestre']
-const modal=$('modal'),clave='boticaLunar.v10',claveSonido='boticaLunar.v10.sonido'
+const modal=$('modal'),clave='boticaLunar.v11',claveSonido='boticaLunar.v11.sonido'
 let sonido=true,ctx,datos=cargarDatos(),m,id,opcion,signo=null,valor=null,hist=[],huboPista=false,fallos=0,ganado=false,soloSesion=false
-try{sonido=localStorage.getItem(claveSonido)!=='no'}catch{}
+try{
+ const pref=localStorage.getItem(claveSonido)??(localStorage.getItem(clave)===null?localStorage.getItem('boticaLunar.v10.sonido'):null)
+ sonido=pref!=='no';localStorage.setItem(claveSonido,sonido?'si':'no')
+}catch{}
+guardar()
 function guardar(){
  try{localStorage.setItem(clave,JSON.stringify(datos));soloSesion=false}catch{soloSesion=true}
  $('avisoSesion').hidden=!soloSesion
@@ -1979,7 +2367,7 @@ function campana(notitas){
  }catch{}
 }
 function musica(){
- for(const btn of [$('sonido'),$('audioEntrada'),$('audioCuento'),$('sonidoFin')].filter(Boolean)){
+ for(const btn of [$('sonido'),$('audioEntrada'),$('audioAula'),$('audioCuento'),$('sonidoFin')].filter(Boolean)){
   const activo=sonido&&!(btn===$('audioEntrada')&&audioEnEspera())
   const tit=(activo?'Silenciar':'Activar')+' sonido'
   const dibujo=icono(activo?'audio':'mute')
@@ -1997,7 +2385,7 @@ function logros(){
  $('sellos').setAttribute('aria-label',datos.total+' pociones entregadas')
 }
 function chispa(){
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ if(movimientoReducido.matches)return
  const el=$('vapor');el.replaceChildren();el.classList.remove('magia')
  for(let i=0;i<25;i++){const b=document.createElement('i');b.style.setProperty('--x',al(-116,116)+'px');b.style.setProperty('--y',-al(26,150)+'px');b.style.animationDelay=al(0,200)+'ms';el.append(b)}
  requestAnimationFrame(()=>el.classList.add('magia'))
@@ -2007,7 +2395,8 @@ function aviso(tx,tipo=''){
  $('aviso').textContent=tx
 }
 function comenzar(f=2,guia=false,nuevoModo='practica',repetir=null){
- if(tutorialEnCurso&&!guia)return
+ if(!abierto()||tutorialEnCurso||guia)return
+ if(nuevoModo==='historia'&&ofrecerRango(f))return
  callar()
  cambiarPantalla('juego')
  $('juego').classList.toggle('tutorial',guia)
@@ -2033,29 +2422,21 @@ function comenzar(f=2,guia=false,nuevoModo='practica',repetir=null){
  $('relato').textContent=m.frase;$('titulo').textContent=m.titulo
  $('medida').textContent=m.letra+' = '+m.unidad
  $('juego').dataset.rangoActual=guia?'guia':nombreRango(m.grado)
- $('ronda').textContent=guia?'Tutorial · Nilo':m.clase?'Lección de Alba':nombreRango(m.grado)+' · Práctica '+(f+1)
+ $('ronda').textContent=guia?'Tutorial · Nilo':m.clase?'Lección de Alba':nombreRango(m.grado)+' · Práctica '+(posicionPractica(m.grado,f)+1)
  const inicio=prepararIntento()
+ iniciarContador()
  mostrar(inicio)
  if(ant)window.scrollTo(0,0)
 }
 function inicial(){
  if(id==='fin')return 'Elige el número que encontraste y pulsa Entregar poción.'
- if(m.guia)return 'Sigue el marco dorado para preparar la poción de Nilo.'
+
  if(m.clase)return m.pasos[id].pista
  return 'Despeja x. Combina una herramienta y un ingrediente para operar en ambos lados.'
 }
-function fichasGotas(){
- const caja=$('cuentas')
- const gotas=(n,tono='')=>'<span class="grupo-gotas '+tono+'">'+('<i></i>'.repeat(n))+'</span>'
- let dibujo=''
- if(m.guia){
-  dibujo=Array.from({length:id==='fin'?1:3},()=>gotas(4)).join('')+(id==='inicio'?gotas(2,'reserva'):'')
- }
- caja.innerHTML=dibujo
- caja.hidden=!dibujo
-}
 function mostrar(nuevo,mensaje=''){
  id=nuevo;signo=valor=null
+ if(id==='fin')registrarDato(registroMesa,'resueltas')
  const p=m.pasos[id],fin=id==='fin'
  $('miPaso').hidden=fin||m.clase||m.guia
  m.alternativa=caminoDistinto(m,hist)
@@ -2063,7 +2444,7 @@ function mostrar(nuevo,mensaje=''){
  if(m.clase)explicarPaso()
  pintarBitacora()
  const visible=p.eq
- fichasGotas()
+
  $('ingredientes').style.setProperty('--cantidad',opcion.ingredientes.length)
  $('formula').innerHTML='<span>'+formato(visible)+'</span>'
  $('formula').className=p.eq.includes('\n')?'doble':p.eq.length>18?'extensa':p.eq.length>12?'larga':''
@@ -2079,7 +2460,7 @@ function mostrar(nuevo,mensaje=''){
  $('mezclar').innerHTML=icono('brillos')+(fin?'Entregar poción':'Mezclar')
  $('mezclar').disabled=true
  if(mensaje)aviso(mensaje,'bien');else aviso(inicial())
- if(m.guia){acompanar();if(id==='inicio'&&!mensaje)hablar(7,3);else hablar(faseAlba())}
+
  if(m.clase)acompanar()
  pintarPizarra()
  registrarCamino()
@@ -2104,13 +2485,13 @@ function elegir(ev){
  let listo=valor&&(signo||id==='fin')
  $('mezclar').disabled=!listo
  aviso(signo||valor?previsualizar():inicial(),listo&&id!=='fin'?'prev':'')
- if(m.guia){if(locutorActual===7)pendientes=[];else callar();acompanar()}
+
  if(m.clase)acompanar()
  campana([btn.dataset.op?523:659])
 }
 $('bandeja').onclick=elegir
 function err(msg){
- fallos++;aviso(msg,'error');campana([235,185])
+ registrarDato(registroMesa,'errores');fallos++;aviso(msg,'error');campana([235,185])
  descontarVida()
 }
 function mezclar(){
@@ -2166,7 +2547,7 @@ $('editarPaso').onsubmit=ev=>{
  if(op.error)return err(op.error)
  avanzar(op,true)
 }
-$('pista').onclick=()=>{huboPista=true;pistaUtilizada();if(m.guia||m.clase)return acompanar();aviso(m.pasos[id].pista,'pista')}
+$('pista').onclick=()=>{registrarDato(registroMesa,'pistas');huboPista=true;pistaUtilizada();if(m.guia||m.clase)return acompanar();aviso(m.pasos[id].pista,'pista')}
 function abrir(titulo,html,final=false){
  if(!final&&!pausaJuego)callar()
  $('interior').innerHTML=(final?'':'<button class="redondo cerrar" aria-label="Cerrar" data-ac="cerrar">×</button>')+'<div class="'+(final?'fin':'')+'">'+(final&&!m.guia&&!sinVidas()&&!conVidas()?'<img class="exito" src="'+ARTE.elixir+'" alt="">':'')+'<h2 id="tmodal">'+titulo+'</h2>'+html+'</div>'
@@ -2176,7 +2557,7 @@ function abrir(titulo,html,final=false){
 function boton(ac,tx,prim=false){return '<button class="'+(prim?'primario':'secun')+'" data-ac="'+ac+'">'+tx+'</button>'}
 function comprobar(n){return '¿'+sustituir(m.original,n)+'?'}
 function viaje(){
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ if(movimientoReducido.matches)return
  const desde=document.querySelector('.insumo[aria-pressed=true]').getBoundingClientRect()
  const tienda=$('tienda').getBoundingClientRect(),eq=$('formula').getBoundingClientRect()
  const grande=tienda.width>760&&tienda.bottom-tienda.height*.45>0
@@ -2198,7 +2579,7 @@ function viaje(){
 
 // El episodio cero abre el relato. Cada pedido resuelto desbloquea una página.
 const historiaLibro=[
- ['La ventana encendida','Alba','Llegas a Lucerna, un pueblo de criaturas mágicas. La niebla borra el camino a tu espalda. Por una ventana ves a un búho pesar dos frascos de colores. Le preguntas cómo consigue equilibrarlos. Abre la puerta y te ofrece una manta.',14,'El primer pedido'],
+ ['La ventana encendida','Alba','Desde la botica ves cómo la niebla cubre Lucerna. Las familias que regresan de la feria ya no distinguen los caminos. Alba acerca un mapa a la luz de la ventana.','Aprendiz, ¿recuerdas los frascos de la balanza? Necesitamos una mezcla que encienda el primer farol.','El primer pedido'],
  ['Un lugar junto al fuego','Alba','Tu primer frasco queda en equilibrio. Alba te hace sitio a su lado y te enseña el mapa de Lucerna. La tinta se está borrando. Al anochecer, las familias de la feria necesitarán ese mapa para volver.','Vi cómo mirabas la balanza. Tienes buen ojo para la alquimia. ¿Me ayudas a traerlos a casa?','La tinta del explorador'],
  ['El río que faltaba','Nilo','Nilo moja su pluma en tu tinta. Una línea azul cruza el papel y, lejos de la botica, el río deja escapar un destello. El mapa y el valle están unidos.','¡Ahí está el río! Pero el puente desapareció. Lila conoce otro paso entre las setas.','Las luces del jardín'],
  ['Una senda bajo las hojas','Lila','Lila rocía el jardín con tu mezcla. Una hilera de setas azules despierta junto al agua. Al final del sendero, una enredadera cubre una puerta de madera.','Esta puerta lleva al antiguo observatorio. ¿Ves las hojas? Crecen hacia la cerradura.','La puerta de bronce'],
@@ -2233,6 +2614,7 @@ function pedidoHistoria(f){
  return {...p,titulo:historiaLibro[f][4],frase,unidad,persona:persona===4?0:persona,anfitrion:persona===4}
 }
 function abrirHistoria(){
+ if(!abierto()||tutorialEnCurso)return
  if(modal.open)modal.close()
  const h=datos.historia
  h.empezada=true;guardar()
@@ -2240,7 +2622,7 @@ function abrirHistoria(){
  leerPagina(h.hechos)
 }
 function leerPagina(n){
- if(n<0||n>datos.historia.hechos)return
+ if(!abierto()||tutorialEnCurso||n<0||n>datos.historia.hechos)return
  callar();tutorialEnCurso=false;ganado=false
  cambiarPantalla('cuento')
  pagina=n
@@ -2335,14 +2717,15 @@ function diarioEnMesa(){
 }
 let gradoElegido=1
 function academia(vista='lecciones',grado=datos.grado){
+ if(!abierto()||tutorialEnCurso)return
  gradoElegido=grado
  const esPractica=vista==='practica'
  const tabs='<div class="pestanas"><button data-tab="lecciones" aria-pressed="'+!esPractica+'">Lecciones</button><button data-tab="practica" aria-pressed="'+esPractica+'">Práctica libre</button></div>'
  let cuerpo
  if(esPractica)cuerpo=selectorRangos()+'<div id="listaNiveles"></div>'
- else cuerpo='<button class="claseIntro" id="desdeGuia"><img src="'+ARTE.maestro+'" alt=""><span><b>Tutorial de la botica</b><small>Conoce la mesa, las herramientas y tu primer pedido con Nilo.</small></span>'+flecha+'</button>'+
+ else cuerpo='<button class="claseIntro" id="desdeGuia"><img src="'+ARTE.maestro+'" alt=""><span><b>Repetir tutorial</b><small>Conoce la mesa, las herramientas y tu primer pedido con Nilo.</small></span>'+flecha+'</button>'+
   '<div class="subniveles"><b>Elige una lección</b><span>'+datos.clases.filter(Boolean).length+' de 9</span></div><div id="temario">'+lecciones.map((l,i)=>'<button data-clase="'+i+'"><img alt="" src="'+ARTE[l.arte]+'"><span><b>'+l.titulo+'</b><small>'+l.desc+'</small></span>'+(datos.clases[i]?icono('visto'):'')+'</button>').join('')+'</div>'
- paginaInicial('Aprender y practicar',tabs+cuerpo+'<div class="botones"><button class="secun" data-volver>Volver</button></div>')
+ paginaInicial('Práctica',tabs+'<div class="accesoRegistro"><button class="secun" id="misDatos">Mi aprendizaje</button>'+(esPractica?'<button class="secun" id="consultaRango">Consejo de Alba</button>':'')+'</div>'+cuerpo+'<div class="botones"><button class="secun" data-volver>Volver</button></div>')
  if(esPractica)pintarNiveles()
 }
 function selectorRangos(){
@@ -2354,9 +2737,10 @@ function marcarRango(){
 function pintarNiveles(){
  marcarRango()
  const curso=datos.cursos[gradoElegido-1],hechos=curso.hechos.filter(Boolean).length
- $('listaNiveles').innerHTML='<p class="materia">'+grados[gradoElegido-1][2]+'</p><div class="subniveles"><b>Elige un pedido</b><span>'+hechos+' de 11</span></div><div class="niveles" data-rango="'+gradoElegido+'"><button id="desdeClase" data-clase="'+(3+gradoElegido)+'"><img src="'+ARTE.maestro+'" alt=""><span>Guía de Alba</span></button>'+cursos[gradoElegido-1].map((_,i)=>{
+ $('listaNiveles').innerHTML='<p class="materia">'+grados[gradoElegido-1][2]+'</p><div class="subniveles"><b>Elige un pedido</b><span>'+hechos+' de 11</span></div><div class="niveles" data-rango="'+gradoElegido+'"><button id="desdeClase" data-clase="'+(3+gradoElegido)+'"><img src="'+ARTE.maestro+'" alt=""><span>Guía de Alba</span></button>'+ordenPractica[gradoElegido-1].map((original,pos)=>{
+  const i=original-1
   const eq=pedido(i,false,gradoElegido).original
-  return '<button data-nivel="'+(i+1)+'" aria-label="Práctica '+(i+1)+', '+eq+'"><b>'+(i+1)+'</b>'+(curso.hechos[i]?icono('visto'):'')+'<span>'+formato(eq)+'</span></button>'
+  return '<button data-nivel="'+(i+1)+'" aria-label="Práctica '+(pos+1)+', '+eq+'"><b>'+(pos+1)+'</b>'+(curso.hechos[i]?icono('visto'):'')+'<span>'+formato(eq)+'</span></button>'
  }).join('')+'</div>'
 }
 
@@ -2367,20 +2751,24 @@ function explicar(){
  '<div class="ejemploRegla"><span>3x + 2 = 14</span><span>− 2<br>⟶</span><span>3x = 12</span><span>÷ 3<br>⟶</span><span>x = 4</span></div>'+
  '<p>Restamos 2 y dividimos entre 3. Al sustituir x por 4 se cumple 3 × 4 + 2 = 14.</p>'+
  guiaUtiles()+
+ '<p>Elige la operación inversa. La etiqueta del ingrediente indica cuánto aplicas a cada miembro. La pizarra conserva los pasos válidos y la comprobación. En Pasos puedes deshacer. Una pista te orienta sin gastar vidas.</p>'+
+ '<details class="reglas"><summary>El espejo y la transposición</summary><p>5x − 3 = 2x + 12. Restamos 2x y sumamos 3 en ambos miembros. Abreviamos así el despeje.</p><p>5x − 2x = 12 + 3 → 3x = 15 → x = 5.</p><p>Al sustituir, 25 − 3 y 10 + 12 dan 22.</p></details>'+
+ '<p>El progreso se guarda en este navegador. Si lo comparte más de una persona, «Mi aprendizaje» reúne sus actividades.</p>'+
  '<ol class="instrucciones"><li>Elige una herramienta y un ingrediente. Puede ser un número o un término como <b>2x</b>.</li>'+
  '<li>Pulsa <b>Mezclar</b> o escribe una igualdad equivalente en <b>Mi paso</b>. Puedes despejar en otro orden. Un camino alternativo vale el doble al entregar en Retos.</li>'+
  '<li>Cuando x quede sola, selecciona su valor y pulsa <b>Entregar poción</b>. Respeta el signo y las fracciones.</li></ol>'+
- '<details class="reglas"><summary>Dónde empezar</summary><p>En <b>Aprender y practicar</b> puedes elegir el tutorial, las cuatro operaciones, una clase por rango o practicar libremente. En <b>Historia</b> resuelve once pedidos para devolver la luz a Lucerna. En <b>Retos</b> compites por rango. Si hay términos con x en ambos lados, puedes reunirlos primero o empezar por las constantes. Con fracciones, multiplica por el mínimo común múltiplo de los denominadores exteriores. La botica distribuye los factores y simplifica.</p></details>'+
+ '<details class="reglas"><summary>Dónde empezar</summary><p>En <b>Práctica</b> puedes elegir el tutorial, las cuatro operaciones, una clase por rango o practicar libremente. En <b>Historia</b> resuelve once pedidos para devolver la luz a Lucerna. En <b>Retos</b> compites por rango. Si hay términos con x en ambos lados, puedes reunirlos primero o empezar por las constantes. Con fracciones, multiplica por el mínimo común múltiplo de los denominadores exteriores. La botica distribuye los factores y simplifica.</p></details>'+
  '<details class="reglas"><summary>Corazones, pistas y puntos</summary>'+reglasPuntos+'<p>La lengüeta Menú pone en pausa la partida.</p></details>'
 }
 function paginaInicial(titulo,html){
+ if(!abierto()||tutorialEnCurso)return
  $('tituloEleccion').textContent=titulo
  $('contenidoEleccion').innerHTML=html
  if(!eleccion.open)eleccion.showModal()
  eleccion.scrollTop=0
 }
 function instrucciones(){
- paginaInicial('Cómo jugar',explicar()+'<div class="botones"><button class="secun" data-volver>Volver</button><button class="primario" id="desdeGuia">Iniciar tutorial</button></div>')
+ paginaInicial('Cómo jugar',explicar()+'<div class="botones"><button class="secun" data-volver>Volver</button><button class="primario" id="desdeGuia">Repetir tutorial</button></div>')
 }
 
 function irA(fn){
@@ -2396,9 +2784,11 @@ eleccion.onclick=ev=>{
  const b=ev.target.closest('button')
  if(!b)return
  if(b.hasAttribute('data-volver'))return eleccion.close()
- if(b.dataset.tab)return academia(b.dataset.tab)
+ if(b.id==='misDatos')return miAprendizaje()
+ if(b.id==='consultaRango')return consejoPractica()
+ if(b.dataset.tab)return academia(b.dataset.tab,gradoElegido)
  if(b.dataset.grado){gradoElegido=+b.dataset.grado;return $('listaNiveles')?pintarNiveles():pintarReto()}
- if(b.id==='desdeGuia')return irA(recibirAprendiz)
+ if(b.id==='desdeGuia'){if(pantalla==='juego'&&!conVidas())salirPractica();eleccion.close();if(modal.open)modal.close();recibirAprendiz(true);return}
  if(b.id==='confirmarLibro')return irA(()=>{datos.historia=nuevaHistoria();abrirHistoria()})
  if(b.id==='iniciarReto')return elegirReto()
  if(b.dataset.clase!==undefined)return irA(()=>{
@@ -2411,7 +2801,7 @@ $('comoInicio').onclick=instrucciones
 $('aprender').onclick=()=>academia()
 $('retos').onclick=()=>salaRetos()
 $('libro').onclick=()=>esHistoria()?diarioEnMesa():academia(m.clase?'lecciones':'practica')
-$('ayuda').onclick=()=>abrir('Cómo jugar',explicar()+'<div class="botones">'+boton('cerrar','Seguir jugando',true)+'</div>')
+$('ayuda').onclick=()=>{if(!ganado)registrarDato(registroMesa,'ayudas');abrir('Cómo jugar',explicar()+'<div class="botones">'+boton('cerrar','Seguir jugando',true)+'</div>')}
 $('pasos').onclick=()=>{
  const filas=hist.map(({op})=>'<div class="linea"><p>'+op.razon+'</p>'+(op.desarrollo?'<span class="ecu">'+formato(op.desarrollo)+'</span>':'')+'<span class="ecu">'+formato(m.pasos[op.sig].eq)+'</span></div>').join('')
  abrir('Pasos de la mezcla','<div class="explica"><p>'+m.frase+'</p><span class="ecu">'+formato(m.original)+'</span></div>'+filas+
@@ -2428,7 +2818,7 @@ modal.onclick=ev=>{
  if(accion==='verProceso')return ampliarPanel('pizarra')
  if(accion==='niveles'||accion==='practicar'){callar();return academia(accion==='niveles'?'lecciones':'practica')}
  if(accion==='clasificacion'){callar();return salaRetos()}
- if(accion==='cerrar'&&ganado)return m.guia?despedida():esHistoria()?victoriaHistoria():compite()?victoriaReto():resultadoPractica()
+ if(accion==='cerrar'&&ganado)return esHistoria()?victoriaHistoria():compite()?victoriaReto():resultadoPractica()
  modal.close()
  if(pausaJuego){
   cerrarMenu(accion!=='menu')
@@ -2439,12 +2829,15 @@ modal.onclick=ev=>{
  if(accion==='siguienteReto')return jugarReto()
  if(accion==='reintentar'){serieActual().pendiente=null;return comenzar(m.familia,false,modo)}
  if(accion==='deshacer'){const h=hist.pop();mostrar(h.id,'Volviste al paso anterior.')}
- if(accion==='siguiente')comenzar(m.familia+1)
+ if(accion==='siguiente')comenzar(proximaPractica())
  if(accion==='menu'){portada();$('iniciar').focus({preventScroll:true})}
 }
 
 // Retratos por capas. Las medidas coinciden con maestro.webp (840²) y nilo.webp (499 × 595).
-const movimientoReducido=matchMedia('(prefers-reduced-motion: reduce)')
+const dispositivo=matchMedia('(prefers-reduced-motion: reduce)')
+const movimientoReducido={get matches(){return datos.reducir||dispositivo.matches}}
+dispositivo.addEventListener('change',movimientoMinimo)
+movimientoMinimo()
 const rostros={}
 for(const [actor,nombre] of [['alba','maestro'],['nilo','nilo']]){
  const imagen=new Image()
@@ -2635,7 +3028,7 @@ let ultimoCuadro=-100
 function cuadro(t){
  if(t-ultimoCuadro<32)return
  ultimoCuadro=t
- if(pantalla==='prologo')animarRetrato('alba',$('maestro'),t)
+ if(pantalla==='aula'&&$('retratoAula'))animarRetrato($('retratoAula').dataset.actor,$('retratoAula'),t)
  if(pantalla==='cuento'&&$('albaLibro'))animarRetrato('alba',$('albaLibro'),t)
  if(pantalla==='juego'){
   if(modal.open&&ganado&&m.guia){
@@ -2653,7 +3046,7 @@ function cuadro(t){
 let fotograma=0,tiempoRetratosEnPausa=0
 function activarRetratos(){
  cancelAnimationFrame(fotograma)
- if(pantalla==='portada'||document.hidden||pausaJuego)return
+ if(pantalla==='portada'||document.hidden||pausaJuego||pausaAula)return
  function ciclo(t){
   cuadro(t-tiempoRetratosEnPausa)
   fotograma=requestAnimationFrame(ciclo)
@@ -2677,49 +3070,6 @@ function fichaHerramienta(s,demo=false){
 }
 function guiaUtiles(){
  return '<div class="guiaUtiles">'+Object.keys(utiles).map(s=>'<div>'+imagenUtil(s)+'<span><b>'+s+' '+utiles[s][1]+'</b><br>'+utiles[s][2]+'</span></div>').join('')+'</div>'
-}
-let herramientaDemo='÷',cantidadDemo=3
-function mostrarTaller(i){
- const muestra=$('muestra')
- muestra.hidden=i===0
- muestra.classList.toggle('taller',i===1)
- if(i!==1){
-  muestra.innerHTML=i===0?'':'<span class="ejemplo">'+imagenUtil('−')+'Pipeta</span><span class="ejemplo"><img src="'+ARTE.menta+'" alt="Menta lunar">Valor 2</span>'+flecha+'<strong>− 2</strong>'
-  return
- }
- herramientaDemo='÷';cantidadDemo=3
- muestra.innerHTML='<div class="objetos" role="group" aria-label="Prueba una herramienta">'+Object.keys(utiles).map(s=>fichaHerramienta(s,true)).join('')+'</div>'+
- '<div class="experimento"><div class="cantidad" role="group" aria-label="Elige una cantidad"><span>Prueba con</span>'+[2,3,4].map(n=>'<button data-cantidad="'+n+'">'+n+'</button>').join('')+'</div>'+
- '<div id="resultadoDemo" aria-live="polite" aria-atomic="true"></div></div>'
- demostrar()
-}
-$('muestra').onclick=e=>{
- const b=e.target.closest('button')
- if(!b)return
- if(b.dataset.demostrar)herramientaDemo=b.dataset.demostrar
- if(b.dataset.cantidad)cantidadDemo=Number(b.dataset.cantidad)
- demostrar()
-}
-function demostrar(){
- const s=herramientaDemo,n=cantidadDemo
- for(const b of $('muestra').querySelectorAll('button')){
-  b.setAttribute('aria-pressed',String(b.dataset.demostrar===s||Number(b.dataset.cantidad)===n))
- }
- const gotas=(k,clase='')=>'<span class="lote '+clase+'">'+'<i></i>'.repeat(k)+'</span>'
- const [inicial,total,detalle,dibujo]={
-  '+':[6,6+n,'Añade '+n+' gotas',gotas(6)+gotas(n,'nuevas')],
-  '−':[6,6-n,'Retira '+n+' gotas',gotas(6-n)+gotas(n,'fuera')],
-  '×':[3,3*n,n+' grupos de 3 gotas',gotas(3)+gotas(3,'nuevas').repeat(n-1)],
-  '÷':[12,12/n,['','','Mitades','Tercios','Cuartos'][n]+' de '+12/n+' gotas',gotas(12/n).repeat(n)]
- }[s]
- $('resultadoDemo').innerHTML='<div class="operacion"><strong>'+inicial+' '+s+' '+n+' = '+total+'</strong><span class="gotas" aria-hidden="true">'+dibujo+'</span></div><p><b>'+utiles[s][1]+'</b> · '+detalle+'</p>'
-}
-function despedida(){
- const linea=(actor,nombre,voz)=>'<div class="despedida '+actor+'"><button data-voz="'+voz+'" aria-label="Escuchar a '+nombre+'" title="Escuchar a '+nombre+'"><canvas id="'+actor+'Fin" width="240" height="240" aria-hidden="true"></canvas>'+icono('audio')+'</button><p><b>'+nombre+'</b><br>'+DIALOGO[voz]+'</p></div>'
- abrir('¡Poción entregada!', '<button id="sonidoFin" class="redondo" aria-label="Silenciar sonido"></button>'+
-  linea('nilo','Nilo',8)+'<div class="balance"><span>4 gotas por carta</span><span>'+m.prueba+'</span>'+boton('verProceso','Ver pizarra')+'</div>'+
-  linea('alba','Maestro Alba',6)+'<div class="botones rutas">'+boton('niveles','Elegir lección',true)+boton('historia','Modo historia')+boton('menu','Inicio')+'</div>',true)
- musica()
 }
 
 const metaAlba=100000,limiteRapido=60
@@ -2824,6 +3174,7 @@ function descontarVida(){
  pintarMarcador()
  $('noticia').textContent='Pierdes medio corazón. '+(intento.errores===5?'Queda un intento.':'Quedan '+(6-intento.errores)+' intentos.')
  if(!sinVidas())return
+ registrarDato(registroMesa,'Sin vidas')
  clearInterval(relojJuego)
  $('mezclar').disabled=true
  abrir('Sin corazones','<div class="agotadas">'+corazones(0)+'</div><p>Gastaste los seis intentos de este pedido. '+(esHistoria()?'Conservas tu diario y los pedidos completados.':'Conservas los '+puntosTexto(totalSerie(serieActual()))+' puntos que ya ganaste. Tu racha vuelve a cero.')+'</p><p>Reintenta esta ecuación con tres corazones.</p><div class="botones">'+boton('menu','Volver al menú')+boton('reintentar','Reintentar',true)+'</div>',true)
@@ -2903,6 +3254,7 @@ const reglasPuntos='<p>En Historia y Retos tienes <b>3 corazones</b> por pedido.
  '<p>Un error, una pista o el fin del minuto cortan la racha. Puedes seguir con calma. Las pistas no quitan vidas. Despejar por otro camino duplica el premio una vez. Deshacer o escribir solo el resultado no da puntos extra.</p>'+
  '<p>La tabla guarda tu mejor puntaje por nombre y rango en este navegador. Alba es el rival del juego con 100.000 puntos.</p>'
 function salaRetos(grado=datos.rangoReto){
+ if(!abierto())return
  gradoElegido=grado
  paginaInicial('Retos',selectorRangos()+
   '<div class="sala"><section><label for="aliasReto">Nombre de jugador</label><input maxlength="16" id="aliasReto" autocomplete="off" spellcheck="false" placeholder="Tu nombre"><p id="estadoReto" aria-live="polite"></p><button class="primario" id="iniciarReto"></button></section>'+
@@ -2926,6 +3278,7 @@ function pintarReto(){
  $('ranking').innerHTML=clasificacion(gradoElegido,alias)
 }
 function elegirReto(){
+ if(!abierto())return
  const alias=nombreSeguro($('aliasReto').value)
  if(!alias||alias.toLowerCase()==='alba')return
  let j=porNombre(gradoElegido,alias)
@@ -3119,7 +3472,7 @@ async function actualizarFondo(){
   fondo.tema=fondo.mezcla=null
   return
  }
- if(document.hidden||!pantalla||pausaJuego)return
+ if(!audioIniciado||document.hidden||!pantalla||pausaJuego||pausaAula)return
  try{
   contextoAudio()
   if(!fondo.salida){
@@ -3142,7 +3495,7 @@ async function actualizarFondo(){
   }
   // Mantener la pista anterior hasta que se pueda reproducir la siguiente.
   const buffer=await decodificarTema(n)
-  if(turno!==fondo.turno||document.hidden||pausaJuego||!sonido||n!==temaDeEscena())return
+  if(turno!==fondo.turno||document.hidden||pausaJuego||pausaAula||!sonido||n!==temaDeEscena())return
   fundirHacia(n,buffer)
   equilibrarFondo()
  }catch(error){
@@ -3158,7 +3511,7 @@ function suspenderAudio(){
  if(ctx&&ctx.state!=='closed')ctx.suspend().catch(()=>{})
 }
 function reanudarAudio(){
- if(document.hidden||pausaJuego)return
+ if(document.hidden||pausaJuego||pausaAula)return
  actualizarFondo()
  const turno=fondo.vozEnEspera
  fondo.vozEnEspera=null
@@ -3166,7 +3519,12 @@ function reanudarAudio(){
  if(narrador.ended)narrador.onended()
  else reproducirVoz()
 }
+let audioIniciado=false
 function configurarFondo(){
+ const activar=()=>{if(!audioIniciado){audioIniciado=true;actualizarFondo()}}
+ document.addEventListener('pointerdown',activar,{once:true})
+ document.addEventListener('keydown',activar,{once:true})
+ document.addEventListener('click',activar,{once:true,capture:true})
  // Si el navegador exige interacción para el audio, cualquier toque en la
  // portada o el botón de sonido puede iniciar la música sin entrar al tutorial.
  $('portada').addEventListener('click',()=>{
@@ -3346,8 +3704,563 @@ function entrarEnBotica(ir){
 $('omitir').onclick=terminarEntrada
 document.addEventListener('keydown',e=>{if(travesia&&e.key==='Escape'){e.preventDefault();terminarEntrada()}})
 
-// Entrada y clase de Alba. Las entregas y los sellos se conservan entre sesiones.
-// El recorrido de entrada depende del botón Iniciar, nunca del contador de entregas.
+// Una escena contiene varias tareas. Solo se persisten acciones confirmadas.
+const nombresAula=['La bienvenida','El secreto de la x','La balanza de Alba','Las herramientas','Las cartas de Nilo','La entrega','Tu primer pedido']
+const primeraTarea=[0,1,6,11,16,18,21]
+const escenaAula=t=>primeraTarea.filter(n=>t>=n).length-1
+const practicasTaller=[
+ ['x − 3 = 5','+','3','8','Recupera las gotas que faltan.','¿Qué deshace una resta de tres?','Devolviste las tres gotas que faltaban.'],
+ ['x + 4 = 10','−','4','6','Retira las gotas sueltas.','¿Qué operación deshace la suma de cuatro?','La suma de cuatro se anula al restar cuatro.'],
+ ['x/2 = 6','×','2','12','Reúne las dos mitades.','¿Qué deshace la división entre dos?','Dos mitades de seis forman un entero de doce.'],
+ ['3x = 12','÷','3','4','Averigua cuánto hay en un solo grupo.','¿Qué deshace la multiplicación por tres?','Repartiste el total en tres grupos iguales.']
+]
+const partes=[
+ ['x','La incógnita. Cuántas gotas hay en un frasco cerrado.'],
+ ['2','El coeficiente. Cuenta los dos frascos iguales.'],
+ ['2x','Las gotas de ambos frascos juntas. Es lo mismo que x + x.'],
+ ['+ 1','Una gota suelta. Conocemos esa cantidad.'],
+ ['=','La igualdad. Los dos miembros tienen el mismo valor.'],
+ ['7','El total conocido. Puedes contar siete gotas a la derecha.']
+]
+const modelos=['2x + 3 = 11','3x + 2 = 11','2x − 3 = 11']
+const motivos=['Para mantener la igualdad','Para que haya más gotas','Para que desaparezcan los números']
+const nuevaRuta=rep=>({t:0,rep,nilo:0,taller:0,mision:[],razon:false,hecha:false,orden:barajar([0,1,2]),pistas:{},ids:{}})
+let ruta,seleccion={},tramo=null,vozAula=-1
+function reconstruir(acciones){
+ const receta=pedido(0,false,1,false,[2,3,11])
+ const lineas=[receta.original],validas=[]
+ let paso='inicio'
+ for(const a of acciones){
+  if(!Array.isArray(a)||!Object.hasOwn(operaciones,a[0])||typeof a[1]!=='string'||!/^\d{1,36}(?:\/\d{1,36})?$/.test(a[1]))break
+  const op=buscarPaso(receta,paso,{signo:a[0],n:a[1]},validas.length)
+  if(!op?.sig)break
+  paso=op.sig;validas.push(a);lineas.push(receta.pasos[paso].eq)
+ }
+ const actual=receta.pasos[paso]
+ return {actual,lineas,validas,fin:paso==='fin',receta,paso}
+}
+function normalizarRuta(){
+ const r=datos.ruta
+ if(!r||typeof r.rep!=='boolean'||r.rep!==abierto()||!Number.isInteger(r.t)||r.t<0||r.t>24){
+  datos.ruta=null;guardar();return
+ }
+ const limpia=nuevaRuta(r.rep)
+ limpia.t=r.t
+ if(Array.isArray(r.orden)&&r.orden.length===3&&r.orden.every(Number.isInteger)&&[...r.orden].sort().join('')==='012')limpia.orden=r.orden
+ for(const campo of ['taller','nilo'])limpia[campo]=Math.min(numeroSeguro(r[campo]),campo==='taller'?4:2)
+ for(const k of ['taller','nilo','mision'])limpia.ids[k]=numeroSeguro(r.ids?.[k])
+ for(const [k,v] of Object.entries(r.pistas||{}))if(/^\d{1,2}(-\d{1,3})?$/.test(k))limpia.pistas[k]=Math.min(3,numeroSeguro(v))
+ limpia.razon=r.razon===true
+ limpia.mision=reconstruir(Array.isArray(r.mision)?r.mision.slice(0,80):[]).validas
+ if(limpia.t>=12&&limpia.t<=15)limpia.taller=Math.min(limpia.taller,limpia.t-11)
+ if(limpia.taller<4&&limpia.t>12+limpia.taller)limpia.t=12+limpia.taller
+ if(limpia.t>17&&limpia.nilo<2)limpia.t=17
+ if(limpia.t>=22){
+  if(!reconstruir(limpia.mision).fin||!limpia.razon)limpia.t=22
+  else if(limpia.t===22)limpia.t=23
+ }
+ datos.ruta=limpia;guardar()
+}
+function recibirAprendiz(rep=false){
+ if(rep!==abierto()||tutorialEnCurso||travesia)return
+ if(rep&&datos.ruta){
+  for(const n of Object.values(datos.ruta.ids))registrarDato(n,'Interrumpido')
+ }
+ ruta=datos.ruta=datos.ruta&&!rep?datos.ruta:nuevaRuta(rep)
+ tutorialEnCurso=true;guardar();callar()
+ const entrar=()=>{cambiarPantalla('aula');irTarea(ruta.t)}
+ if(pantalla==='portada')entrarEnBotica(entrar)
+ else entrar()
+}
+function salirAula(){
+ if($('consulta').open)cerrarConsulta(false)
+ if(ruta.rep||ruta.t===25){
+  if(ruta.rep)for(const n of Object.values(ruta.ids))registrarDato(n,'Interrumpido')
+  datos.ruta=null
+ }
+ guardar();portada();$('iniciar').focus({preventScroll:true})
+}
+function cuentaAula(){
+ return ruta.t>=21?ruta.ids.mision:ruta.t>=16?ruta.ids.nilo:ruta.ids.taller
+}
+function anotar(campo){registrarDato(cuentaAula(),campo)}
+function irTarea(t){
+ callar()
+ ruta.t=t;seleccion={}
+ const k=t<16?'taller':t<21?'nilo':'mision'
+ const tipo=k==='taller'?'T':k==='nilo'?(ruta.rep?'R':'N'):(ruta.rep?'U':'M')
+ if(t<25&&!ruta.ids[k])ruta.ids[k]=registrarIntento(tipo)
+ tramo=reconstruir(ruta.mision)
+ guardar();dibujarAula()
+ $('titAula').focus({preventScroll:true})
+ window.scrollTo(0,0)
+ locucionAula()
+}
+function locucionAula(){
+ if(vozAula>=0&&pantalla==='aula'&&!$('consulta').open)hablar(vozAula)
+}
+function premioAula(){
+ if(ruta.t!==24||!tramo.fin||!ruta.razon||!ruta.mision.length)return
+ anotar('comprobadas');anotar('Completado')
+ if(!abierto()){
+  datos.primera=acumulado(datos.aprendizaje.resumen.M)
+  datos.tutorial=datos.insignia=true
+  liberarTiempo()
+ }
+ datos.ruta=null
+ irTarea(25);campana([392,523,659,784,1047])
+}
+const gotaSVG=(x,y,s=1)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 -14C-2 -8 -9 -3 -9 3A9 9 0 1 0 9 3C9 -3 2 -8 0 -14Z" fill="url(#gotita)" stroke="#fff0a3" stroke-width="1.3"/><ellipse cx="-3.5" cy="1" rx="2.1" ry="4" fill="#fffbd0" transform="rotate(28)"/></g>'
+function balanza(t,marca=-1,mas=false){
+ const torcido=t===7,grupos=t===9||t===10,abierto=t===10
+ const oro='url(#metal)',zona=torcido?(mas?31:22):0
+ const botella=x=>'<g transform="translate('+x+' 136)"><path fill="url(#frasco)" stroke="#91ffea" stroke-width="2" d="M-10-36V-25C-10-17-24-18-24 2Q-24 23 0 23T24 2C24-18 10-17 10-25V-36Z"/><path fill="#e2fff5" opacity=".85" d="M-18 6Q-25 -10 -7 -18Q-17-9-18 6Z"/><rect x="-13" y="-37" width="26" height="7" rx="3" fill="'+oro+'"/>'+(abierto?gotaSVG(-10,4,.57)+gotaSVG(10,4,.57)+gotaSVG(0,-8,.57):'<path d="M-9-46L-7-37H7L9-46Z" stroke="#ffda8e" fill="#b56d37"/><text x="0" y="11" text-anchor="middle" font-style="italic" fill="white" font-size="33">'+(t===1?'?':'x')+'</text>')+'</g>'
+ const resalta=(s,on)=>'<g '+(on?'class="destelloAula"':'')+'>'+s+'</g>'
+ const ladoIzq=resalta(botella(t<=6?82:98),[0,1,2].includes(marca))+resalta(botella(t<=6?142:162),[1,2].includes(marca))+(t<=6?resalta(gotaSVG(183,145,1.08),marca===3):'')
+ const derecha=grupos?[393,466].map(x=>'<rect x="'+(x-33)+'" y="104" width="66" height="55" rx="18" stroke="#81efd7" stroke-dasharray="4 3" fill="#114657"/>'+gotaSVG(x,118,.82)+gotaSVG(x-13,143)+gotaSVG(x+13,143)).join(''):
+ Array.from({length:t>=8?6:mas?8:7},(_,i)=>gotaSVG((i<4?389:mas||t===8?389:403)+(i%4)*27,i<4?142:113)).join('')
+ const plato=(x,z,contenido)=>'<g transform="translate(0 '+z+')" class="pesoAula"><path d="M'+(x-94)+' 160l94-121 94 121" fill="none" stroke="#dbb06d" stroke-width="2.8"/>'+contenido+'<path d="M'+(x-101)+' 160h202q-12 28-101 29t-101-29" stroke="#763c22" stroke-width="2" fill="'+oro+'"/><path d="M'+(x-99)+' 162h198" stroke="#ffedac" stroke-width="4" stroke-linecap="round"/></g>'
+ const alt=torcido?'El plato izquierdo sube y el derecho pesa más. '+(mas?'Hay ocho gotas a la derecha.':'Hay siete gotas a la derecha.'):abierto?'Dos frascos abiertos con tres gotas cada uno, frente a seis gotas.':grupos?'Dos frascos frente a dos grupos de tres gotas.':t===8?'Dos frascos frente a seis gotas.':'Dos frascos cerrados y una gota suelta a la izquierda. Siete gotas a la derecha.'
+ return '<svg class="balanzaAlba" viewBox="0 0 556 230" role="img" aria-label="'+alt+'"><defs>'+
+ '<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff0ad"/><stop offset=".45" stop-color="#efb760"/><stop offset="1" stop-color="#91502d"/></linearGradient>'+
+ '<radialGradient id="gotita" cx=".32" cy=".35"><stop stop-color="#fff5b2"/><stop offset="1" stop-color="#f09724"/></radialGradient>'+
+ '<linearGradient id="frasco" x2=".9" y2=".5"><stop stop-color="#cafff6"/><stop offset=".45" stop-color="#087589"/><stop offset="1" stop-color="#133753"/></linearGradient></defs>'+
+ '<ellipse cx="278" cy="212" rx="91" ry="10" fill="#060c19" opacity=".45"/><g fill="'+oro+'" stroke="#9f622c" stroke-width="1.7"><path d="M270 31h16l5 139 18 20h18l15 18H214l15-18h18l18-20Z"/><path d="M278 3l12 21-12 14-12-14Z"/><rect x="248" y="182" width="60" height="10" rx="4"/>'+
+ '<g class="brazoAula" transform="rotate('+(torcido?mas?11.5:8.3:0)+' 278 38)"><path d="M125 40Q137 18 172 28Q247 48 278 21Q309 48 384 28Q419 18 431 40Q414 30 380 41Q321 57 278 41Q235 57 176 41Q142 30 125 40Z"/><circle cx="125" cy="40" r="7"/><circle cx="431" cy="40" r="7"/></g></g>'+
+ resalta('<circle cx="278" cy="38" r="22" stroke="'+oro+'" stroke-width="5" fill="#10414b"/><text x="278" y="48" text-anchor="middle" font-size="31" fill="#ffe298">'+(torcido?'≠':'=')+'</text>',marca===4)+plato(125,-zona,ladoIzq)+plato(431,zona,resalta(derecha,marca===5))+'</svg>'
+}
+function cartas(brillo=false){
+ const punto='<i class="gotaCarta" aria-hidden="true"></i>'
+ return '<div class="cartasNilo '+(brillo?'encendidas':'')+'" aria-label="Tres cartas y dos gotas para el sello">'+
+ [1,2,3].map(()=>'<div class="sobreNilo">'+(brillo?'<span role="img" aria-label="Cuatro gotas">'+punto+punto+'<br>'+punto+punto+'</span>':'<span>?</span>')+'</div>').join('')+
+ '<b>+</b><div class="selloNilo"><span>'+punto+punto+'</span><small>Sello</small></div></div>'
+}
+const eqA=eq=>'<div class="igualAula">'+formato(eq)+'</div>'
+const accionA=(tx,ac='seguir',pri=true)=>'<button data-aula="'+ac+'" class="'+(pri?'primario':'secun')+'">'+tx+'</button>'
+const respuestas=(lista,orden=lista.map((_,i)=>i))=>'<div class="opcionesAula">'+orden.map(i=>accionA(lista[i],'opcion'+i,false)).join('')+'</div>'
+const lineaA=(tx)=>'<p class="notaAula">'+tx+'</p>'
+const ensayando=t=>t>=12&&t<=15
+function comparacion(n,verifica=false){
+ const filas=[['3x + 2 = 14','3x + 2 = 14'],['3x + 2 − 2 = 14 − 2','3x = 14 − 2'],['3x = 12','3x = 12'],['3x ÷ 3 = 12 ÷ 3','x = 12 ÷ 3'],['x = 4','x = 4']]
+ return '<div class="dobleTiza">'+['En ambos miembros','Abreviada en clase'].map((titulo,i)=>'<div><b>'+titulo+'</b>'+filas.slice(0,1+n*2).map(p=>eqA(p[i])).join('')+'</div>').join('')+'</div>'+
+ (verifica?eqA('3 × 4 + 2 = 14')+eqA('12 + 2 = 14')+eqA('14 = 14'):'')
+}
+function eqActual(){
+ const t=ruta.t
+ if(ensayando(t))return practicasTaller[t-12][0]
+ if(t===17)return ruta.nilo?'3x = 12':'3x + 2 = 14'
+ return tramo.actual.eq
+}
+function mesaAula(){
+ const t=ruta.t,guiada=t===17
+ const lista=ensayando(t)?[[2,3,5],[4,3,2],[6,4,2],[2,3,4]][t-12]:
+  guiada?(ruta.nilo?[4,2,3,6]:[2,4,3,5]):[...new Set(['1','2','3','4',...tramo.actual.opciones.map(o=>o.n)])]
+ return '<div class="mesaAula">'+
+ '<div class="contenedores"><div><h3>1 · Herramienta</h3><div class="fichasAula">'+Object.entries(utiles).map(([op,u])=>'<button data-util="'+op+'" title="'+u[1]+'" aria-label="'+u[1]+', '+operaciones[op][1]+'" aria-pressed="false"><b>'+op+'</b>'+imagenUtil(op)+'<small>'+operaciones[op][1]+'</small></button>').join('')+'</div></div>'+
+ '<div><h3>2 · Ingrediente</h3><div class="fichasAula">'+lista.map((v,i)=>'<button data-num="'+v+'" aria-label="'+etiquetas[i]+', valor '+v+'" aria-pressed="false"><img alt="" src="'+ARTE[ingredientes[i]]+'"><small>'+v+'</small></button>').join('')+'</div></div></div>'+
+ '<div id="prevAula" aria-live="polite"></div><div class="accionesAula">'+(t===22?'<button data-aula="deshacer" class="secun" '+(ruta.mision.length?'':'disabled')+'>↶ Deshacer</button>':'')+'<button data-aula="mezclar" class="primario" disabled>Mezclar</button></div></div>'
+}
+function elegirDosis(){
+ return eqA('x = 4')+'<div class="dosisAula">'+[2,4,3,ruta.t===18?14:11].map(n=>'<button data-dosis="'+n+'" aria-pressed="false">'+n+'</button>').join('')+'</div><button class="primario" data-aula="comprobar" disabled>Comprobar</button>'
+}
+function justificar(){
+ return eqA(tramo.actual.eq)+lineaA('¿Por qué hacemos el mismo cambio en ambos lados?')+respuestas(motivos,[2,0,1])
+}
+function contenidoAula(t){
+ const c=escenaAula(t),n=ruta.nilo,ej=practicasTaller[t-12]
+ let titulo=nombresAula[c],frase='',actor='alba',voz=-1,centro='',pie='',pista=true
+ if(t===0){
+  titulo='Una luz en la ventana';voz=0;frase=DIALOGO[0];pista=false
+  centro='<img class="artePrincipal" src="'+ARTE.elixir+'" alt="Poción de luz">'+lineaA('Descubre cuántas gotas guarda cada frasco. Tu primera pista está en la balanza.')
+  pie=accionA('Descubrir el equilibrio')
+ }else if(t<=10){
+  centro='<div id="platosAula">'+balanza(t)+'</div>'
+  if(t===1){
+   frase='Estos dos frascos guardan la misma cantidad de gotas. ¿Ves la gota suelta?'
+   centro+=lineaA('Dos frascos y una gota pesan lo mismo que siete gotas.')
+   pie=accionA('Usar letras y números')
+  }else if(t===2){
+   frase='Llamamos x al número de gotas de un frasco. ¿Cómo escribimos dos frascos juntos?'
+   centro+=eqA('x + x + 1 = 7')
+   pie=respuestas(['x + 2','2x','2 + 1'])
+  }else if(t===3){
+   frase='Dos veces x se escribe 2x. Toca las partes para ver qué significa cada una.'
+   centro+='<div class="miembros"><span>Primer miembro · 2x + 1</span><span>Segundo miembro · 7</span></div><div class="partes">'+partes.map(([p],i)=>'<button data-parte="'+i+'" aria-pressed="false">'+p+'</button>').join('')+'</div><p class="notaAula" id="terminoAlba" role="status">2x + 1 = 7</p>'
+   pie=accionA('Ya veo las partes')
+  }else if(t===4){
+   frase='¿Qué representa la x en nuestra balanza?'
+   centro+=eqA('2x + 1 = 7')
+   pie=respuestas(['Las siete gotas','El número de frascos','Las gotas de un frasco'])
+  }else if(t===5){
+   frase='Una expresión nombra una cantidad. Una ecuación afirma que dos cantidades son iguales. ¿Cuál muestra el equilibrio?'
+   pie=respuestas(['2x + 1 = 7','2x + 1'])
+  }else if(t===6){
+   titulo='El principio del espejo';frase='Haz una prueba. Retira solo la gota suelta de la izquierda. ¿Qué crees que pasará?'
+   centro+=eqA('2x + 1 = 7')
+   pie=accionA('Retirar una gota de la izquierda')
+  }else if(t===7){
+   frase='El plato izquierdo subió y el derecho pesa más. ¿Qué harás a la derecha para recuperar el equilibrio?'
+   centro+=eqA('2x ≠ 7')+lineaA('Se perdió el equilibrio')
+   pie=respuestas(['Añadir una gota','Retirar una gota'])
+  }else if(t===8){
+   frase='¡Equilibrio recuperado! Restamos una gota en ambos lados. A la izquierda, +1 − 1 se anulan.'
+   centro+=eqA('2x + 1 − 1 = 7 − 1')+eqA('2x = 6')
+   pie=accionA('Repartir en dos grupos')
+  }else if(t===9){
+   frase='Repartimos seis gotas entre dos frascos iguales. ¿Cuántas hay en cada uno?'
+   centro+=eqA('2x ÷ 2 = 6 ÷ 2');pie=respuestas(['2','6','3'])
+  }else{
+   titulo='El principio del espejo';frase='Hiciste lo mismo a ambos lados y la igualdad se mantuvo. Despejar significa dejar la x sola.'
+   centro+=eqA('x = 3')+lineaA('Comprobamos en la mezcla original')+eqA('2 × 3 + 1 = 7')
+   pie=accionA('Conocer las herramientas')
+  }
+ }else if(t===11){
+  titulo='La mesa de mezclas';voz=1;frase=DIALOGO[1];pista=false
+  centro=guiaUtiles()+lineaA('La herramienta elige la operación. El número del ingrediente indica cuánto aplicar y puede cambiar en cada mezcla.')+lineaA('× significa multiplicar. La letra x es la cantidad que buscas.')
+  pie=accionA('Probar en la mesa')
+ }else if(ensayando(t)){
+  titulo='Ensayo '+(t-11)+' de 4'
+  const listo=ruta.taller>t-12
+  frase=listo?ej[6]:ej[4]+' Elige la herramienta y el valor. Revisa ambos lados antes de mezclar.'
+  centro=eqA(ej[0])
+  if(listo){
+   pista=false;centro+='<img class="arteEnsayo" src="'+ARTE[utiles[ej[1]][0]]+'" alt="">'+lineaA(utiles[ej[1]][1]+' · '+ej[1]+' '+ej[2]+' a ambos lados')+eqA('x = '+ej[3])
+   pie=accionA(t===15?'Atender a Nilo':'Siguiente ensayo')
+  }else centro+=mesaAula()
+ }else if(t===16){
+  titulo='El sello de luz';actor='nilo';voz=7;frase=DIALOGO[7]
+  centro=cartas()+lineaA('14 gotas en total · ¿Qué representa x?')
+  pie=respuestas(['Cantidad de cartas','Gotas de cada carta','Gotas del sello'])
+ }else if(t===17){
+  titulo='Operaciones inversas';voz=n?4:3;frase=DIALOGO[voz]
+  centro=(n?comparacion(1):'<div class="armarPedido">'+cartas()+lineaA('3 cartas de x gotas y 2 para el sello')+eqA('3x + 2 = 14')+'</div>')+mesaAula()
+ }else if(t===18){
+  titulo='Comprobar con Nilo';frase='La transposición abrevia las operaciones inversas. El 2 aparece restando porque quitamos 2 a ambos lados. ¿Qué valor pondrías en lugar de x?'
+  centro=comparacion(2)+elegirDosis()
+ }else if(t===19){
+  titulo='Una mezcla exacta';frase='Son 4 gotas por carta y 14 en total, contando las dos del sello.'
+  centro=eqA('3 × 4 + 2 = 14')+eqA('12 + 2 = 14')+eqA('14 = 14')
+  pie=accionA('Entregar poción');pista=false
+ }else if(t===20){
+  titulo='¡Las cartas brillan!';actor='nilo';voz=8;frase=DIALOGO[8];pista=false
+  centro=cartas(true)+eqA('3 × 4 + 2 = 14')
+  pie=accionA('Resolver mi primer pedido')
+ }else if(t===21){
+  titulo='El farol de Alba';frase='Tengo once gotas de luz. Reservo tres para el farol y reparto las demás entre dos frascos iguales. ¿Cuántas gotas recibe cada frasco?'
+  centro='<img class="artePrincipal farolAula" src="'+ARTE.farol+'" alt="Farol de Alba">'+lineaA('Elige la ecuación que cuenta esta historia.')
+  pie=respuestas(modelos,ruta.orden)
+ }else if(t===22){
+  titulo='Tu mezcla';frase='Dos frascos iguales y tres gotas de reserva. Decide cómo averiguar cuántas gotas recibe cada frasco.'
+  if(ruta.mision.length&&!ruta.razon){
+   titulo='¿Por qué funciona?';frase='Piensa en los platillos de la balanza. ¿Qué conserva tu decisión?';centro=justificar()
+  }else centro=eqA(tramo.actual.eq)+mesaAula()
+ }else if(t===23){
+  titulo='Tu comprobación';frase='Sustituye la x en la ecuación original. ¿Cuántas gotas pondrás en cada frasco?'
+  centro=eqA(modelos[0])+elegirDosis()+accionA('↶ Deshacer','deshacer',false)
+ }else if(t===24){
+  titulo='El último detalle';frase='Usa las gotas de los dos frascos y las tres de reserva. ¿Qué total confirma que tu mezcla funciona?'
+  centro=eqA('2 × 4 + 3 = 11')+eqA('8 + 3 = 11')
+  pie=respuestas(['8 gotas','4 gotas','11 gotas'])
+ }else{
+  titulo='Aprendiz de la Botica Lunar';frase='¡Has descubierto cuánto lleva cada frasco y has comprobado tu mezcla! Lucerna te espera.';pista=false
+  centro='<div class="medallaLuz"><img src="'+ARTE.farol+'" alt="Insignia de aprendiz"></div>'+lineaA(ruta.rep?'Repaso completado':'¡Has ganado tu primera insignia!')+eqA('2 × 4 + 3 = 11')+eqA('11 = 11')
+  pie=accionA('Ir al menú','salir')
+ }
+ return {titulo,frase,actor,voz,centro,pie,pista}
+}
+function dibujarAula(){
+ const t=ruta.t,c=escenaAula(t),a=contenidoAula(t),nilo=a.actor==='nilo'
+ vozAula=a.voz
+ $('contadorAula').textContent=(ruta.rep?'Repaso · ':'')+(c+1)+' de 7 · '+nombresAula[c]
+ $('luces').innerHTML=nombresAula.map((_,i)=>'<i class="'+(i<c?'pasado':i===c?'actual':'')+'"></i>').join('')
+ $('salidaAula').setAttribute('aria-label',abierto()?'Volver al menú':'Salir a la portada')
+ $('atrasAula').disabled=t===0
+ $('pistaAula').hidden=!a.pista
+ $('pizarraAula').hidden=t<2
+ $('paginaAula').dataset.tarea=t
+ $('paginaAula').innerHTML='<div class="narracionAula"><canvas width="'+(nilo?499:520)+'" height="'+(nilo?595:520)+'" data-actor="'+a.actor+'" id="retratoAula" aria-hidden="true"></canvas><div class="bocadillo"><b>'+(nilo?'Nilo':'Maestro Alba')+'</b><p>'+a.frase+'</p></div></div>'+
+ '<div class="tapete"><h2 id="titAula" tabindex="-1">'+a.titulo+'</h2><div class="piezasAula">'+a.centro+'</div><div role="status" id="respuestaAula"></div>'+(a.pie?'<div class="siguienteAula">'+a.pie+'</div>':'')+'</div>'
+ if($('prevAula'))refrescarMesa()
+ if(t===7||t===8)inclinar(t===7?0:22,t===7?22:0)
+}
+function inclinar(a,b){
+ if(movimientoReducido.matches)return
+ const p=$('platosAula')
+ if(!p)return
+ const dur={duration:650,easing:'cubic-bezier(.2,.8,.3,1)'}
+ p.querySelectorAll('.pesoAula').forEach((el,i)=>el.animate([a,b].map(n=>({transform:'translateY('+(i?n:-n)+'px)'})),dur))
+ p.querySelector('.brazoAula').animate([a,b].map(n=>({transformOrigin:'278px 38px',transform:'rotate('+n*.377+'deg)'})),dur)
+}
+function responderAula(tx,error=false){
+ const el=$('respuestaAula');el.textContent=tx;el.classList.toggle('fallo',error)
+ if(error){anotar('errores');campana([294,247])}
+ if(tx&&el.getBoundingClientRect().bottom>innerHeight)el.scrollIntoView({block:'nearest'})
+}
+function refrescarMesa(){
+ const {op,n}=seleccion,t=ruta.t
+ const btn=$('paginaAula').querySelector('[data-aula="mezclar"]')
+ btn.disabled=!op||!n
+ for(const b of $('paginaAula').querySelectorAll('[data-util],[data-num]')){
+  b.setAttribute('aria-pressed',String(b.dataset.util?op===b.dataset.util:n===b.dataset.num))
+  b.classList.remove('sugerido')
+ }
+ if(t===17){
+  const [signo,num]=ruta.nilo?['÷','3']:['−','2']
+  const sig=op!==signo?'[data-util="'+signo+'"]':n!==num?'[data-num="'+num+'"]':'[data-aula="mezclar"]'
+  $('paginaAula').querySelector(sig).classList.add('sugerido')
+ }
+ const previo=$('prevAula')
+ if(!op||!n)previo.textContent=op?utiles[op][1]+' · Elige un ingrediente.':n?'Valor '+n+' · Elige una herramienta.':'Aquí verás los dos lados antes de mezclar.'
+ else{
+  let eq=eqActual().split(' = ').map(l=>{
+   const agrupar=(op==='×'||op==='÷')&&/[ /]/.test(l)
+   return (agrupar?'('+l+')':l)+' '+op+' '+(n.includes('/')?'('+n+')':n)
+  }).join(' = ')
+  previo.textContent=eq.replace('x/2','(x ÷ 2)')
+ }
+}
+function confirmarMezcla(){
+ const {op,n}=seleccion,t=ruta.t
+ if(!op||!n)return
+ if(t===22){
+  if(ruta.mision.length>=80)return responderAula('La pizarra está llena. Deshaz un paso para continuar.')
+  const prueba=reconstruir([...ruta.mision,[op,n]])
+  if(prueba.validas.length===ruta.mision.length){
+   return responderAula(n==='1'?'La igualdad no cambia con ese factor. Elige otra operación.':'Simplifica tu mezcla o deshaz el último paso para acortar los números.')
+  }
+  const rodeo=!(ruta.mision.length===0&&op==='÷'&&n==='2')&&!tramo.actual.opciones.some(x=>x.signo===op&&x.n===n)
+  ruta.mision=prueba.validas
+  if(prueba.fin)anotar('resueltas')
+  irTarea(prueba.fin&&ruta.razon?23:22)
+  if(rodeo&&!prueba.fin)responderAula('El equilibrio se conserva. Tomaste otro camino. Puedes continuar o deshacer.')
+  return
+ }
+ const ej=practicasTaller[t-12]
+ const [s,v,ayuda]=ej?[ej[1],ej[2],ej[5]]:ruta.nilo?['÷','3','¿Cómo repartirías las gotas entre las tres cartas?']:['−','2','¿Cuántas gotas necesita el sello?']
+ if(op!==s||v!==n)return responderAula('Ese cambio mantiene el equilibrio. '+ayuda)
+ campana([440,659,880])
+ if(ej){
+  ruta.taller++;irTarea(t)
+ }else{
+  ruta.nilo++
+  if(ruta.nilo===2)anotar('resueltas')
+  irTarea(ruta.nilo===2?18:17)
+ }
+}
+function contestar(i){
+ const t=ruta.t
+ const correcto={2:1,4:2,5:0,7:1,9:2,16:1,21:0,22:0,24:2}[t]
+ if(i!==correcto){
+  if(t===4)$('platosAula').innerHTML=balanza(t,0)
+  if(t===7){
+   anotar('errores')
+   consultaAula('El lado derecho pesaría más',balanza(t,-1,true)+lineaA('Con una gota más habría ocho a la derecha. Vuelve a las siete y prueba otra vez.'))
+   return
+  }
+  const mensaje={
+   2:'Son dos cantidades iguales sumadas. Busca dos veces x.',
+   4:'Mira el frasco iluminado. Busca el contenido de uno solo.',
+   5:'Una expresión por sí sola no compara dos cantidades. Busca el signo de igualdad.',
+
+   9:'Cada grupo debe tener la misma cantidad. Cuenta las gotas de un grupo.',
+   16:'Ya conocemos las tres cartas y las dos gotas del sello. ¿Qué falta saber?',
+   21:i===1?'El número que acompaña a x cuenta los frascos. Solo hay dos.':'Las gotas reservadas también forman parte del total. ¿Se suman o se restan al contar las once?',
+   22:'Imagina que quitas una gota de un solo platillo. La balanza se inclina. ¿Qué intentas conservar?',
+   24:'Cuenta el contenido de los dos frascos y añade las tres gotas de reserva.'
+  }[t]
+
+  if(t===22&&!$('repasoBalanza'))$('respuestaAula').insertAdjacentHTML('beforebegin','<div id="repasoBalanza">'+balanza(7)+'</div>')
+  return responderAula(mensaje,true)
+ }
+ campana([523,659])
+ if(t===24)return premioAula()
+ if(t===22){
+  ruta.razon=true
+  return irTarea(tramo.fin?23:22)
+ }
+ irTarea(t+1)
+}
+$('paginaAula').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b||b.disabled||!tutorialEnCurso||$('consulta').open)return
+ const d=b.dataset,t=ruta.t,ac=d.aula
+ if(d.parte!==undefined){
+  for(const el of $('paginaAula').querySelectorAll('[data-parte]'))el.setAttribute('aria-pressed',String(el===b))
+  $('platosAula').innerHTML=balanza(3,+d.parte)
+  $('terminoAlba').textContent=partes[+d.parte][1]
+  return
+ }
+ if(d.util||d.num){
+  const key=d.util?'op':'n',v=d.util||d.num
+  seleccion[key]=seleccion[key]===v?null:v
+  refrescarMesa();responderAula('');campana([d.util?523:659])
+  return
+ }
+ if(d.dosis){
+  seleccion.dosis=d.dosis
+  for(const el of $('paginaAula').querySelectorAll('[data-dosis]'))el.setAttribute('aria-pressed',String(el===b))
+  $('paginaAula').querySelector('[data-aula="comprobar"]').disabled=false
+  return
+ }
+ if(ac.startsWith('opcion'))return contestar(+ac.slice(-1))
+ if(ac==='mezclar')return confirmarMezcla()
+ if(ac==='deshacer'){ruta.mision.pop();return irTarea(22)}
+ if(ac==='comprobar'){
+  if(seleccion.dosis!=='4'){
+   const resultado=t===18?3*Number(seleccion.dosis)+2:2*Number(seleccion.dosis)+3
+   return responderAula('Con esa dosis el total sería '+resultado+'. Compara con el pedido y revisa el valor de x.',true)
+  }
+  if(t===18)anotar('comprobadas')
+  return irTarea(t+1)
+ }
+ if(ac==='salir')return salirAula()
+ if(ac==='seguir'){
+  if(t===15){anotar('resueltas');anotar('Completado')}
+  if(t===19)anotar('Completado')
+  irTarea(t+1)
+ }
+}
+function ayudaDePaso(){
+ const t=ruta.t
+ if(t===21)return ['¿Cuántos frascos iguales hay?','El coeficiente cuenta los frascos. La reserva va por separado.','Suma la reserva a las gotas de los dos frascos para obtener el total.']
+ if(t===22){
+  if(ruta.mision.length&&!ruta.razon)return ['Recuerda lo que pasó al tocar solo un lado de la balanza.','¿Cómo evitarías inclinar un platillo?','Cambiar los dos platos por igual mantiene el equilibrio.']
+  const o=tramo.actual.opciones[0],dividir=o.signo==='÷'
+  return [
+   !ruta.mision.length?'¿Qué cantidad se reservó para el farol?':dividir?'¿Cuántos grupos de x quedan ahora?':'Mira lo que aún acompaña a x después de tu mezcla.',
+   dividir?'Piensa en el reparto entre '+o.n+' grupos. ¿Qué operación lo hace?':o.signo==='−'?'¿Cómo desharías la suma de '+o.n+'?':'¿Qué deshace la resta de '+o.n+'?',
+   'Prueba a '+operaciones[o.signo][1].toLowerCase()+(dividir?' entre ':' ')+o.n+' en ambos lados.'
+  ]
+ }
+ if(ensayando(t))return [practicasTaller[t-12][5]]
+ if(t===16)return ['Las cantidades desconocidas llevan un signo de interrogación.']
+ if(t===17)return [ruta.nilo?'Reparte en tres partes iguales con las tijeras.':'La pipeta aparta las dos gotas de reserva.']
+ if(t===18||t===23||t===24)return ['La dosis es lo que lleva cada recipiente. El total incluye también la reserva.']
+ return [t<=5?'La letra representa lo que hay dentro de un solo frasco. El signo igual compara dos cantidades.':t<=8?'Imagina que quitas tanto peso de un platillo como del otro.':'Los dos frascos deben recibir la misma cantidad.']
+}
+function pizarraGuia(){
+ const t=ruta.t
+ if(t>=21)return (t===21?lineaA('Elige primero la igualdad que representa el pedido.'):tramo.lineas.map((eq,i)=> (i?lineaA(tramo.validas[i-1].join(' ')+' en ambos lados'):'')+eqA(eq)).join(''))+(t>=24?eqA('2 × 4 + 3 = 11')+eqA('8 + 3 = 11'):'')+(t===25?eqA('11 = 11'):'')
+ if(t>=17)return comparacion(ruta.nilo,t>=19)+lineaA('La escritura abreviada se llama transposición. Resume el mismo cambio en ambos lados.')
+ if(t===16)return cartas()+lineaA('Tres cartas iguales y las gotas del sello. ¿Qué representa x?')
+ if(t>=12)return practicasTaller.slice(0,Math.min(4,t-11)).map(([eq,op,n,res],i)=>eqA(eq)+(i<ruta.taller?lineaA(op+' '+n+' en ambos lados')+eqA('x = '+res):'')).join('')
+ return eqA('x + x + 1 = 7')+(t>=3?eqA('2x + 1 = 7'):'')+(t>=8?eqA('2x + 1 − 1 = 7 − 1')+eqA('2x = 6'):'')+(t>=9?eqA('2x ÷ 2 = 6 ÷ 2'):'')+(t>=10?eqA('x = 3')+eqA('2 × 3 + 1 = 7'):'')
+}
+let pausaAula=false,vistaPrevia=0
+function consultaAula(titulo,cuerpo,pausar=false){
+ if(pausar){
+  pausaAula=true;suspenderAudio()
+  document.documentElement.classList.add('enPausa')
+  activarRetratos()
+ }
+ $('hojaConsulta').innerHTML='<h2 id="titConsulta">'+titulo+'</h2>'+cuerpo+'<div class="botones">'+accionA('Continuar','volver')+'</div>'
+ if(!$('consulta').open)$('consulta').showModal()
+ $('consulta').scrollTop=0
+}
+function cerrarConsulta(reanudar=true){
+ $('consulta').close()
+ if(pausaAula){
+  pausaAula=false;document.documentElement.classList.remove('enPausa')
+  if(reanudar){activarRetratos();reanudarAudio()}else{callar();fondo.vozEnEspera=null}
+ }
+}
+function repasarTarea(t){
+ vistaPrevia=t
+ const prev=contenidoAula(t)
+ const muestra=t<=10&&t?balanza(t):t===16?cartas():t>=12&&t<=15?eqA(practicasTaller[t-12][0]):t===17?comparacion(Math.min(ruta.nilo,1)):t===21?lineaA('Dos frascos, tres gotas de reserva y once en total.'):''
+ consultaAula('Repaso · '+prev.titulo,muestra+lineaA(prev.frase)+'<div class="botones">'+(t?accionA('‹ Atrás','antes',false):'')+(t+1<ruta.t?accionA('Siguiente ›','despues',false):'')+'</div>')
+}
+$('consulta').oncancel=e=>{e.preventDefault();cerrarConsulta()}
+$('consulta').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ switch(b.dataset.aula){
+  case 'antes':return repasarTarea(vistaPrevia-1)
+  case 'despues':return repasarTarea(vistaPrevia+1)
+  case 'movimiento':datos.reducir=!datos.reducir;movimientoMinimo();guardar();b.textContent=datos.reducir?'Usar preferencia del dispositivo':'Reducir animaciones';return
+  case 'salir':return salirAula()
+  case 'ayuda':anotar('ayudas');return consultaAula('Cómo jugar',lineaA(contenidoAula(ruta.t).frase)+lineaA('Lee la pregunta, elige y comprueba tu decisión. En la mesa, una herramienta y un ingrediente aplican el mismo cambio a los dos lados. Puedes volver a intentarlo sin límite de tiempo ni perder vidas.'))
+  case 'volver':return cerrarConsulta()
+ }
+}
+$('pausarAula').onclick=()=>consultaAula('Pausa',lineaA(soloSesion?'El avance dura mientras esta página esté abierta.':ruta.rep?'Puedes volver al menú. El primer resultado se conserva.':'Conservamos la tarea y tus pasos confirmados en este navegador.')+
+ '<div class="botones">'+accionA('Cómo jugar','ayuda',false)+accionA(datos.reducir?'Usar preferencia del dispositivo':'Reducir animaciones','movimiento',false)+accionA(abierto()?'Volver al menú':'Salir a la portada','salir',false)+'</div>',true)
+$('audioAula').onclick=()=>volumen(!sonido)
+$('atrasAula').onclick=()=>{callar();repasarTarea(ruta.t-1)}
+$('salidaAula').onclick=salirAula
+$('pizarraAula').onclick=()=>{callar();consultaAula('Pizarra',pizarraGuia())}
+$('repetirAula').onclick=()=>{
+ anotar('ayudas')
+ if(vozAula>=0&&sonido)locucionAula()
+ else consultaAula('Explicación',lineaA(contenidoAula(ruta.t).frase))
+}
+$('pistaAula').onclick=()=>{
+ const lista=ayudaDePaso(),key=ruta.t+'-'+(ruta.t===22?2*ruta.mision.length+Number(ruta.razon):ruta.nilo)
+ const i=Math.min(lista.length-1,ruta.pistas[key]||0)
+ ruta.pistas[key]=i+1;anotar('pistas');callar()
+ consultaAula('Pista'+(lista.length===1?'':' '+(i+1)+' de '+lista.length),lineaA(lista[i]))
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&pantalla==='aula'&&!$('consulta').open&&!e.repeat){e.preventDefault();$('pausarAula').click()}
+})
+
+
+// Conversaciones en los umbrales de los cinco rangos.
+const umbrales=[0,2,4,7,9]
+const charlas=[
+ ['Hay 17 gotas para tres frascos y la balanza. ¿Cuántas apartas para la balanza?',['3 gotas','2 gotas'],['El 3 cuenta los frascos. Busca las gotas que quedan sueltas.','Guardamos dos. En la mesa, piensa cómo quitar la reserva de ambos lados.']],
+ ['El 4 multiplica todo el paréntesis. ¿Cómo prefieres empezar?',['Dividir entre 4','Distribuir el 4'],['Con las tijeras divides ambos miembros entre 4. Queda x + 3 = 11.','Cada término se multiplica por 4. Escribe 4x + 12 = 44 en «Mi paso».']],
+ ['Hay frascos en ambos platillos. ¿Cuántos retiras de cada lado para dejar todos los frascos a la izquierda?',['Dos frascos','Dos gotas'],['La pipeta con 2x retira dos frascos de cada lado. Quedan 2x + 2 = 12.','Dos gotas pesan lo mismo en ambos lados, pero todavía quedarían frascos en ambos platos.']],
+ ['Prueba con un múltiplo común de 3 y 2. ¿Cuál elimina los dos denominadores?',['3','6'],['3 no es múltiplo de 2. Busca un número de ambas tablas.','6 ÷ 3 = 2 y 6 ÷ 2 = 3. Multiplica los dos numeradores completos.'], '2(5x − 1) = 3(x + 18)'],
+ ['¿Qué cambia al multiplicar por 4 los dos lados?',['Se van todas las fracciones','Se van los divisores exteriores'],['Observa el divisor 3 dentro del paréntesis. El 4 elimina los divisores exteriores 2 y 4.','4 ÷ 2 = 2 y 4 ÷ 4 = 1. El divisor interior 3 sigue en la mezcla.'],'2((5x + 3)/3 + 2) = x + 20']
+]
+function ofrecerRango(f){
+ const i=umbrales.indexOf(f)
+ if(i===-1||datos.vistos[i]||datos.historia.pendiente)return false
+ presentarRango(i,true)
+ return true
+}
+function consejoPractica(){presentarRango(gradoElegido-1,false)}
+function presentarRango(i,historia){
+ callar()
+ const f=umbrales[i],p=pedidoHistoria(f),[texto,opciones,mensajes,desarrollo]=charlas[i]
+ const destino=()=>academia('practica',i+1)
+ const html='<div class="consejoRango"><img alt="Alba" src="'+ARTE.maestro+'"><p>'+texto+'</p></div><div class="ecu">'+formato(p.original)+'</div>'+
+ '<div class="botones">'+opciones.map((o,n)=>'<button class="secun" data-elegir="'+n+'">'+o+'</button>').join('')+'</div>'+
+ '<div id="expRango" role="status"></div><div class="botones"><button id="aPedido" class="primario" disabled>'+(historia?'Empezar pedido':'Volver a Práctica')+'</button></div>'
+ paginaInicial('Alba · '+nombreRango(i+1),html)
+ const dialogo=eleccion
+ const cerrar=()=>{dialogo.removeEventListener('close',cerrar);if(!aceptado&&historia)portada()}
+ let aceptado=false
+ dialogo.addEventListener('close',cerrar)
+ for(const b of dialogo.querySelectorAll('[data-elegir]'))b.onclick=()=>{
+  const n=+b.dataset.elegir,ok=i===1||n===(i===2?0:1)
+  $('expRango').innerHTML='<p>'+mensajes[n]+'</p>'+(ok&&desarrollo?'<div class="ecu">'+formato(desarrollo)+'</div>':'')
+  $('aPedido').disabled=!ok
+  if(ok)$('aPedido').focus()
+ }
+ $('aPedido').onclick=()=>{
+  aceptado=true;dialogo.removeEventListener('close',cerrar)
+  if(!historia)return destino()
+  datos.vistos[i]=true;guardar();dialogo.close()
+  comenzar(f,false,'historia')
+ }
+}
+function configurarOpciones(){
+ const opciones='<p>Todos los diálogos se pueden leer en pantalla. El navegador recuerda tus preferencias en este dispositivo.</p><div class="botones"><button class="secun" id="preferirAudio"></button><button class="secun" id="preferirQuieto"></button></div><p id="estadoMovimiento"></p><div class="botones"><button class="primario" data-volver>Listo</button></div>'
+ paginaInicial('Configuración',opciones)
+ function refrescar(){
+  $('preferirAudio').textContent=sonido?'Silenciar sonido':'Activar sonido'
+  $('preferirQuieto').textContent=datos.reducir?'Usar movimiento del dispositivo':'Reducir animaciones'
+  $('estadoMovimiento').textContent=movimientoReducido.matches?'Movimiento reducido.':'Animaciones activas.'
+ }
+ $('preferirAudio').onclick=()=>{volumen(!sonido);refrescar()}
+ $('preferirQuieto').onclick=()=>{datos.reducir=!datos.reducir;guardar();movimientoMinimo();refrescar()}
+ refrescar()
+}
+
+
+// Entrada, narración y controles de la mesa.
 let tutorialEnCurso=false,parlamento=0,pantalla=''
 const narrador=new Audio()
 let locutorActual=-1,pendientes=[],turnoVoz=0
@@ -3355,11 +4268,12 @@ narrador.preload='none'
 const casaSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v11h5v-7h4v7h5V9"/></svg>'
 const flecha='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>'
 function cambiarPantalla(nombre){
+ if(!abierto()&&!['aula','portada'].includes(nombre))return
  if(nombre===pantalla)return
  if(nombre!=='juego')clearInterval(relojJuego)
  pantalla=nombre
- $('entrada').hidden=nombre==='juego'||nombre==='cuento'
- for(const n of ['portada','prologo','juego','cuento'])$(n).hidden=nombre!==n
+ $('entrada').hidden=nombre!=='portada'
+ for(const n of ['portada','aula','juego','cuento'])$(n).hidden=nombre!==n
  activarRetratos()
  actualizarFondo()
  window.scrollTo(0,0)
@@ -3395,7 +4309,7 @@ narrador.onended=()=>{
  if(pendientes.length)hablar(...pendientes)
  else callar()
 }
-function faseAlba(){return id==='inicio'?3:id==='rep'?4:5}
+
 function volumen(activo,repetir){
  sonido=activo;musica()
  try{localStorage.setItem(claveSonido,activo?'si':'no')}catch{}
@@ -3403,38 +4317,19 @@ function volumen(activo,repetir){
  actualizarFondo()
  if(!sonido)return callar()
  if(repetir!==undefined)hablar(repetir)
- else if(pantalla==='prologo')hablar(parlamento)
- else if(pantalla==='juego'&&m.guia){
-  if(ganado)hablar(8,6)
-  else if(id==='inicio')hablar(7,3)
-  else hablar(faseAlba())
- }
+ else if(pantalla==='aula')locucionAula()
  else campana([523,784])
 }
 function portada(){
- callar();tutorialEnCurso=false;ganado=false
- $('textoHistoria').textContent=datos.historia.hechos===11?'Ver historia':datos.historia.empezada?'Continuar historia':'Modo historia'
- cambiarPantalla('portada')
-}
-function recibirAprendiz(){
- tutorialEnCurso=true;ganado=false
- cambiarPantalla('prologo')
- leccion(0)
-}
-function leccion(i){
- parlamento=i
- $('textoAlba').textContent=DIALOGO[i]
- $('anterior').disabled=i===0
- $('paginas').innerHTML=[0,1,2].map(j=>'<i aria-hidden="true" class="'+(i===j?'aqui':'')+'"></i>').join('')+'<span class="solo-voz">Diálogo '+(i+1)+' de 3</span>'
- mostrarTaller(i)
- $('siguiente').innerHTML=(i===2?'Atender a Nilo':'Siguiente')+flecha
- $('siguiente').focus({preventScroll:true})
- hablar(i)
-}
-function atender(){
  callar()
- comenzar(2,true)
- $('bandeja').querySelector('.objetivo').focus({preventScroll:true})
+ if(pantalla==='juego'&&!conVidas())salirPractica()
+ tutorialEnCurso=false;ganado=false
+ const libre=abierto()
+ for(const k of ['aprender','retos','auxiliares'])$(k).hidden=!libre
+ $('portada').classList.toggle('primera',!libre)
+ $('textoHistoria').textContent=libre?(datos.historia.hechos===11?'Ver historia':datos.historia.empezada?'Continuar historia':'Modo Historia'):(datos.ruta?'Continuar aprendizaje':'Comenzar')
+ $('iniciar').title=libre?'Ayuda a Lucerna a recuperar la luz':$('textoHistoria').textContent
+ cambiarPantalla('portada')
 }
 function acompanar(){
  const esperado=id==='fin'?{n:String(m.res)}:m.pasos[id].opciones[0]
@@ -3451,40 +4346,17 @@ function acompanar(){
   aviso(texto,mezclar.disabled?'pista':'prev')
   return
  }
- let texto=DIALOGO[faseAlba()],clase=''
- if(signo&&!operacionLista){
-  texto=id==='inicio'?'Queremos apartar dos gotas. Elige la pipeta para restar.':'Para repartir las gotas por igual, elige las tijeras para dividir.'
-  clase='pista'
- }else if(valor&&!valorListo){
-  texto=id==='fin'?'Comprueba las gotas por carta. Busca el ingrediente de valor 4.':
-   'Revisa el número del ingrediente. Necesitamos '+numero+(id==='inicio'?' gotas para el sello.':' cartas para el reparto.')
-  clase='pista'
- }else if(operacionLista&&valorListo){
-  texto=previsualizar()+(id==='fin'?'  ·  ¡Entrega la poción!':'  ·  Pulsa Mezclar.')
-  clase='prev'
- }else if(operacionLista&&tecla){
-  texto='Ahora elige '+etiquetas[opcion.ingredientes.indexOf(numero)]+' con valor '+numero+'. Busca el número debajo del dibujo.'
- }else if(valorListo){
-  texto='Ya tienes el ingrediente. Elige «'+utiles[tecla][1]+'» para '+operaciones[tecla][1].toLowerCase()+'.'
- }
- aviso(texto,clase)
 }
-$('casaIcono').innerHTML=$('casaIntro').innerHTML=casaSVG
-$('casaIntro').onclick=()=>{portada();$('iniciar').focus({preventScroll:true})}
+$('casaIcono').innerHTML=$('salidaAula').innerHTML=casaSVG
 $('casa').onclick=()=>{
  abrir('¿Volver al inicio?','<p>'+(conVidas()?'Conservas el pedido, tus notas y tus vidas.'+(compite()?' El reloj del reto seguirá corriendo.':''):'Se cerrará este ejercicio. Conservas las lecciones y prácticas completadas.')+(soloSesion?' El avance solo se conserva en esta sesión.':'')+'</p><div class="botones">'+boton('cerrar','Seguir jugando')+boton('menu','Volver al inicio',true)+'</div>')
 }
-$('repetirVoz').innerHTML=$('oirNilo').innerHTML=icono('audio')
-$('anterior').innerHTML=flecha
 $('sonido').onclick=()=>volumen(!sonido)
-$('audioEntrada').onclick=()=>audioEnEspera()?actualizarFondo():volumen(!sonido)
-$('repetirVoz').onclick=()=>volumen(true,parlamento)
-$('escuchar').onclick=()=>volumen(true,faseAlba())
-$('oirNilo').onclick=()=>volumen(true,7)
-$('anterior').onclick=()=>{if(parlamento>0)leccion(parlamento-1)}
-$('siguiente').onclick=()=>{if(parlamento<2)leccion(parlamento+1);else atender()}
-$('iniciar').onclick=abrirHistoria
-$('prologo').style.backgroundImage='url('+ARTE.botica+')'
+$('audioEntrada').onclick=()=>volumen(!sonido)
+$('iniciar').onclick=()=>abierto()?abrirHistoria():recibirAprendiz()
+$('ajustes').onclick=configurarOpciones
+$('aula').style.setProperty('--interior','url('+ARTE.botica+')')
+normalizarRuta()
 for(let i=0;i<40;i++){
  const luz=document.createElement('i')
  luz.style.cssText='left:'+al(3,97)+'%;top:'+al(9,99)+'%;--duracion:'+al(60,126)/10+'s;--retardo:-'+al(0,115)/10+'s;--viaje:'+al(-36,36)+'px;--tam:'+al(2,5)+'px'

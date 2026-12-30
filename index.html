@@ -1591,6 +1591,25 @@ body:has(#menuJuego[open]) #modal::backdrop{background:#11092130;backdrop-filter
  #accionesLibro .secun{flex:1 0 auto;min-height:41px;white-space:nowrap}
 }
 
+/* El índice muestra el desenlace y el álbum abre la visita del mismo pedido. */
+#accionesLibro:has(#repetirPedido) button{white-space:nowrap;min-height:44px}
+#repetirPedido.secun{border-color:#70dcc4;color:#bdffec;background:linear-gradient(#1f5356,#163639);font:700 16px var(--serif)}
+#avanzarLibro.secun{font:600 15px var(--serif)}
+#accionesLibro:has(#repetirPedido) .secun{padding-inline:clamp(8px,1.1vw,15px)}
+#repetirPedido svg{flex:none}
+@media(max-width:860px){
+ #accionesLibro:has(#repetirPedido){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #accionesLibro:has(#repetirPedido) .primario{grid-column:1/-1;order:-1;justify-content:center}
+ #accionesLibro:has(#repetirPedido):not(:has(#nuevaCampana)) :is(#repetirPedido,#avanzarLibro){grid-column:1/-1}
+ #accionesLibro:has(#repetirPedido) .secun{height:auto;padding:7px 4px}
+ #avanzarLibro.secun svg{display:none}
+}
+@media(max-width:540px){
+ #modal .botones:has([data-ac="historia"]){display:grid;grid-template-columns:auto auto;gap:10px 7px}
+ #modal .botones:has([data-ac="historia"]) button{width:100%;padding-inline:5px}
+ #modal .botones:has([data-ac="historia"]) .primario{grid-column:1/-1}
+}
+
 /* Medallas ilustradas sobre el mismo fondo de la interfaz, sin efectos exteriores. */
 #opcionesInicio #auxiliares{justify-content:space-evenly;gap:5px}
 #opcionesInicio #auxiliares button{width:auto;font-size:clamp(12px,1.05vw,16px)}
@@ -2455,6 +2474,8 @@ function miAprendizaje(){
 }
 let registroMesa=0
 function iniciarContador(){
+ // El repaso no sustituye el intento que sigue en curso en Mi aprendizaje.
+ if(esRepaso()){registroMesa=0;return}
  const n=m.clase?leccionActual:m.familia
  const k=(m.clase?'C':esHistoria()?'H':'P')+m.grado+'-'+(n+1)
  if(conVidas()){
@@ -2484,6 +2505,9 @@ const proximaPractica=()=>ordenPractica[m.grado-1][posicionPractica(m.grado,m.fa
 let modo='practica',leccionActual=0
 const esHistoria=()=>modo==='historia'
 const conVidas=esHistoria
+// Cada repaso guarda su propia mesa mientras la página permanece abierta.
+const repasos=new Map()
+const esRepaso=()=>esHistoria()&&m?.repaso===true
 const nuevaHistoria=()=>({empezada:false,hechos:0,pendiente:null})
 const cursoNuevo=()=>({hechos:Array(cantidadNiveles).fill(false)})
 const progresoVacio=()=>({taller:6,total:0,grado:1,cursos:grados.map(cursoNuevo),historia:nuevaHistoria(),clases:Array(9).fill(false),tutorial:false})
@@ -2529,6 +2553,12 @@ const cursoActual=()=>datos.cursos[datos.grado-1]
 function registrarEntrega(){
  if(ganado||sinVidas()||!abierto()||m.guia)return
  sonarAcierto(true)
+ if(esRepaso()){
+  ganado=true
+  repasos.delete(m.familia)
+  pintarBitacora();pintarPizarra()
+  return victoriaHistoria()
+ }
  registrarDato(registroMesa,'comprobadas');registrarDato(registroMesa,'Completado')
  if(!conVidas())datos.practicaPendiente=null
  if(m.clase){
@@ -2653,7 +2683,10 @@ function aviso(tx,tipo=''){
 }
 function comenzar(f=2,guia=false,nuevoModo='practica',repetir=null){
  if(!abierto()||tutorialEnCurso||guia||!['historia','practica','clase'].includes(nuevoModo))return
- if(nuevoModo==='historia'&&!repetir&&ofrecerRango(f))return
+ const historia=nuevoModo==='historia'
+ if(historia&&(!Number.isInteger(f)||f<0||f>=jornada.length||f>datos.historia.hechos))return
+ const repaso=historia&&f<datos.historia.hechos
+ if(historia&&!repaso&&!repetir&&ofrecerRango(f))return
  cambiarPantalla('juego')
  $('juego').classList.toggle('tutorial',guia)
  $('libro').hidden=guia
@@ -2664,6 +2697,7 @@ function comenzar(f=2,guia=false,nuevoModo='practica',repetir=null){
  modo=nuevoModo
  const ant=m
  m=repetir||pedidoDeModo(f,guia)
+ if(historia)m.repaso=repaso
  hist=[];huboPista=false;fallos=0;ganado=false
  logros()
  let [archivo,nombre,oficio]=m.clase||m.anfitrion?['maestro','Alba','Maestro de alquimia']:clientes[m.persona]
@@ -2989,7 +3023,7 @@ function abrirHistoria(){
  leerPagina(h.hechos,!!h.visita)
 }
 // La página n cuenta el desenlace del pedido n. Su reverso presenta la visita n + 1.
-// Al releer, solo la última visita permite entrar en la mesa.
+// Una visita y su desenlace apuntan al mismo pedido, aunque se numeran de forma distinta.
 function leerPagina(n,visita=false){
  const h=datos.historia
  if(!abierto()||tutorialEnCurso||!Number.isInteger(n)||n<0||n>h.hechos||visita&&n>=relatos.length)return
@@ -3017,16 +3051,21 @@ function leerPagina(n,visita=false){
  if(ascenso||final)$('proximoRango').insertAdjacentHTML('afterbegin',imagenMedalla(final?5:jornada[n][0]))
  $('indiceLibro').innerHTML=[prologo,...relatos].map((item,i)=>{
   const marcada=i===(visita?n+1:n)
-  const llegada=visita&&marcada||i===h.hechos+1&&!!h.pendiente
+  const llegada=i===h.hechos+1&&((visita&&marcada)||!!h.pendiente)
   const libre=i<=h.hechos||llegada
   const tx=llegada?'Visita '+i+' · '+relatos[i-1].titulo:(i?'Capítulo '+i:'Prólogo')+' · '+(libre?item.premio:'pendiente')
   return '<button title="'+tx+'" aria-label="'+tx+'" data-pagina="'+i+'" '+(llegada?'data-visita ':'')+(marcada?'aria-current="step" ':'')+(libre?'':'disabled')+'>'+(i||'☾')+'</button>'
  }).join('')
  const siguiente=final?'Volver al inicio':!visita?'Recibir a '+visitante(n)[1]:!actual?'Ver desenlace':h.pendiente?'Retomar pedido':'Preparar la poción'
+ const pedidoHecho=visita?n:n-1
+ const repetible=pedidoHecho>=0&&pedidoHecho<h.hechos
+ const destacar=repetible&&(visita||final)
+ const repetir=repetible?'<button id="repetirPedido" class="'+(destacar?'primario':'secun')+'">'+icono('volver')+(repasos.has(pedidoHecho)?'Retomar repaso ':'Repetir pedido ')+(pedidoHecho+1)+'</button>':''
  $('accionesLibro').innerHTML=(visita||n?'<button class="secun" id="paginaAntes">Anterior</button>':'')+
   '<button class="secun" id="verAlbum" aria-label="Álbum de recuerdos, '+h.hechos+' de 11">Álbum · '+h.hechos+'/11</button>'+
   (final?'<button class="secun" id="nuevaCampana">Nueva historia</button>':'')+
-  '<button class="primario" id="avanzarLibro">'+siguiente+' '+flecha+'</button>'
+  repetir+'<button class="'+(destacar?'secun':'primario')+'" id="avanzarLibro">'+siguiente+' '+flecha+'</button>'
+ if(repetible)$('repetirPedido').onclick=()=>comenzar(pedidoHecho,false,'historia')
  if(visita||n)$('paginaAntes').onclick=()=>visita?leerPagina(n):leerPagina(n-1,true)
  $('verAlbum').onclick=verRecuerdos
  if(final)$('nuevaCampana').onclick=()=>paginaInicial('¿Volver a Lucerna?','<p>Reiniciarás los once pedidos, el diario y su álbum. Conservarás tus medallas, lecciones y prácticas.</p><div class="botones"><button class="secun" data-volver>Cancelar</button><button class="primario" id="confirmarLibro">Empezar de nuevo</button></div>')
@@ -3050,7 +3089,7 @@ $('audioCuento').onclick=()=>volumen(!sonido)
 // Cada recuerdo pertenece al diario de la partida en curso. Consultarlo nunca suma una entrega.
 function verRecuerdos(){
  const total=datos.historia.hechos
- const portada='<p class="cabeceraAlbum"><b>'+total+' de 11 recuerdos</b> · '+(total?'Elige una estampa para volver a leer la historia.':'Entrega tu primera poción para ganar una estampa.')+'</p>'
+ const portada='<p class="cabeceraAlbum"><b>'+total+' de 11 recuerdos</b> · '+(total?'Elige una estampa para leer la visita o repetir el pedido.':'Entrega tu primera poción para ganar una estampa.')+'</p>'
  const inicio='<button id="desdePrologo"><span class="miniatura portadaAlbum"></span><b>Prólogo</b><small>Lucerna</small></button>'
  const fichas=relatos.map((r,i)=>i<total?
   '<button data-recuerdo="'+i+'"><span class="miniatura" style="background-position:'+posicionLamina(i+1)+'"></span><b>'+r.premio+'</b><small>'+r.quien+'</small></button>':
@@ -3074,10 +3113,13 @@ function verRecuerdos(){
  }
 }
 function victoriaHistoria(){
- const n=datos.historia.hechos,r=relatos[n-1]
- const marca='<div class="estrellasAlbum" aria-hidden="true">'+relatos.map((_,i)=>'<span class="'+(i<n?'ganada':'')+'">'+icono('estrella')+'</span>').join('')+'</div>'
+ const n=m.familia+1,r=relatos[n-1],h=datos.historia,repaso=esRepaso()
+ const marca='<div class="estrellasAlbum" aria-hidden="true">'+relatos.map((_,i)=>'<span class="'+(i<h.hechos?'ganada':'')+'">'+icono('estrella')+'</span>').join('')+'</div>'
  const premio='<section class="premioAlbum"><div class="marcoAlbum"><div class="miniatura"></div></div><div><small>Recuerdo '+n+' de 11</small><h3>'+r.premio+'</h3><p>«'+r.gracias+'»</p><strong>'+r.quien+'</strong></div></section>'
- abrir(n===11?'¡La ruta está a salvo!':'¡Poción entregada!',premio+ascensoMedalla(n)+marca+'<div class="ecu">'+formato(m.prueba)+'</div>'+reaccion()+'<div class="botones">'+boton('verProceso','Ver pizarra')+boton('comic',n===11?'Ver el final':'Ver qué pasó',true)+'</div>',true)
+ const titulo=repaso?'¡Repaso completado!':n===11?'¡La ruta está a salvo!':'¡Poción entregada!'
+ const continuar=repaso&&h.pendiente?boton('historia','Retomar pedido '+(h.hechos+1)):''
+ const acciones=boton('verProceso','Ver pizarra')+continuar+boton('comic',n===11?'Ver el final':'Ver qué pasó',true)
+ abrir(titulo,premio+(repaso?'':ascensoMedalla(n))+marca+'<div class="ecu">'+formato(m.prueba)+'</div>'+reaccion()+'<div class="botones">'+acciones+'</div>',true)
  const estampa=$('interior').querySelector('.miniatura')
  estampa.style.backgroundImage='url('+ARTE.cuento+')'
  estampa.style.backgroundPosition=posicionLamina(n)
@@ -3119,12 +3161,12 @@ function pintarBitacora(){
  const max=esHistoria()?11:m.guia?1:m.clase?9:11
  const avance=m.guia?(ganado?'Tutorial completado':'Tu primera poción'):cuenta+' de '+max+(m.clase?' lecciones':' pociones')
  const detalle=esHistoria()?m.titulo:m.guia?'Sigue el marco dorado':m.clase?'Aplica el mismo cambio a ambos lados':'Ensaya sin perder vidas'
- const meta=esHistoria()?(m.grado===5?'La llave de la botica':'Próximo rango · '+nombreRango(m.grado+1)):''
+ const meta=esRepaso()?'Repaso · Tu avance se conserva':esHistoria()?(m.grado===5?'La llave de la botica':'Próximo rango · '+nombreRango(m.grado+1)):''
  b.innerHTML='<small>'+intro+'</small><div class="insignia"><img alt="" src="'+ARTE[m.clase?lecciones[leccionActual].arte:grados[m.grado-1][1]]+'"><strong>'+titulo+'</strong></div><span>'+detalle+'</span><div class="cuentaLibro">'+avance+'</div><progress max="'+max+'" value="'+cuenta+'" aria-label="'+avance+'"></progress>'+(meta?'<span class="metaRango">'+meta+'</span>':'')
 }
 function diarioEnMesa(){
  if(visor.open){visor.close();cerrarPanel()}
- leerPagina(datos.historia.hechos,true)
+ leerPagina(m.familia,true)
 }
 let gradoElegido=1
 function academia(vista='lecciones',grado=datos.grado){
@@ -3168,7 +3210,7 @@ function explicar(){
  '<ol class="instrucciones"><li>Elige una herramienta y un ingrediente. Puede ser un número o un término como <b>2x</b>.</li>'+
  '<li>Después del taller, pulsa <b>Mezclar</b> o escribe una igualdad equivalente en <b>Mi paso</b>. Puedes despejar en otro orden. En el taller, elige un lado si hay dos pendientes. Sigue las flechas y calcula cada producto con su signo. Para agrupar, toca dos términos semejantes del mismo lado, comprueba la pareja y calcula el resultado. Con Pasos puedes deshacer la última decisión.</li>'+
  '<li>Cuando x quede sola, selecciona su valor y pulsa <b>Entregar poción</b>. Respeta el signo y las fracciones.</li></ol>'+
- '<details class="reglas"><summary>Dónde empezar</summary><p>En <b>Práctica</b> puedes elegir el tutorial, las cuatro operaciones, una clase por rango o practicar libremente. En <b>Historia</b> resuelve once pedidos para devolver la luz a Lucerna. Ganas una medalla al terminar el tutorial y otra en cada ascenso de Historia. Puedes verlas en <b>Medallas</b> desde el inicio. Cada personaje te cuenta qué le pasó y te deja un recuerdo para el álbum del diario. Si hay términos con x en ambos lados, puedes reunirlos primero o empezar por las constantes.</p></details>'+
+ '<details class="reglas"><summary>Dónde empezar</summary><p>En <b>Práctica</b> puedes elegir el tutorial, las cuatro operaciones, una clase por rango o practicar libremente. En <b>Historia</b> resuelve once pedidos para devolver la luz a Lucerna. Ganas una medalla al terminar el tutorial y otra en cada ascenso de Historia. Puedes verlas en <b>Medallas</b> desde el inicio. Cada personaje te cuenta qué le pasó y te deja un recuerdo para el álbum del diario. Abre una estampa o elige un capítulo y pulsa <b>Repetir pedido</b> para practicar sin cambiar tu avance. Si hay términos con x en ambos lados, puedes reunirlos primero o empezar por las constantes.</p></details>'+
  '<details class="reglas"><summary>Corazones y pistas</summary>'+reglasVidas+'<p>Pulsa Pausa para detener la partida.</p></details>'
 }
 function paginaInicial(titulo,html){
@@ -3198,7 +3240,7 @@ eleccion.onclick=ev=>{
  if(b.dataset.tab)return academia(b.dataset.tab,gradoElegido)
  if(b.dataset.grado){gradoElegido=+b.dataset.grado;return pintarNiveles()}
  if(b.id==='desdeGuia'){if(pantalla==='juego'&&!conVidas())salirPractica();eleccion.close();if(modal.open)modal.close();recibirAprendiz(true);return}
- if(b.id==='confirmarLibro')return irA(()=>{datos.mejorRango=medallasGanadas();datos.historia=nuevaHistoria();abrirHistoria()})
+ if(b.id==='confirmarLibro')return irA(()=>{datos.mejorRango=medallasGanadas();repasos.clear();datos.historia=nuevaHistoria();abrirHistoria()})
  if(b.dataset.clase!==undefined)return irA(()=>{
   leccionActual=+b.dataset.clase;datos.grado=lecciones[leccionActual].grado
   guardar();comenzar(0,false,'clase')
@@ -3228,9 +3270,13 @@ modal.onclick=ev=>{
   cerrarMenu(accion!=='menu')
   if(accion!=='menu')return
  }
- if(accion==='comic')return leerPagina(datos.historia.hechos)
+ if(accion==='comic')return leerPagina(m.familia+1)
  if(accion==='historia')return abrirHistoria()
- if(accion==='reintentar'){datos.historia.pendiente=null;return comenzar(m.familia,false,modo,m)}
+ if(accion==='reintentar'){
+  if(esRepaso())repasos.delete(m.familia)
+  else datos.historia.pendiente=null
+  return comenzar(m.familia,false,modo,m)
+ }
  if(accion==='deshacer'){const h=hist.pop();mostrar(h.id,'Volviste al paso anterior.')}
  if(accion==='siguiente')comenzar(proximaPractica())
  if(accion==='menu'){portada();$('iniciar').focus({preventScroll:true})}
@@ -3260,7 +3306,7 @@ function prepararIntento(){
  restablecerNotas()
  if(!conVidas()){pintarMarcador();return 'inicio'}
  const serie=datos.historia
- const pendiente=serie.pendiente
+ const pendiente=esRepaso()?repasos.get(m.familia):serie.pendiente
  if(pendiente&&Number.isInteger(pendiente.errores)&&pendiente.errores>=0&&pendiente.errores<6&&
     Number.isFinite(pendiente.inicio)&&Array.isArray(pendiente.camino)){
   intento=pendiente
@@ -3269,8 +3315,9 @@ function prepararIntento(){
 
  }else intento={inicio:Date.now(),errores:0,pista:false,camino:[],notas:''}
  intento.versionPasos=2
- serie.pendiente=intento
- $('ronda').textContent=nombreRango(m.grado)+' · Historia '+(m.familia+1)+'/'+cantidadNiveles
+ if(esRepaso())repasos.set(m.familia,intento)
+ else serie.pendiente=intento
+ $('ronda').textContent=nombreRango(m.grado)+(esRepaso()?' · Repaso ':' · Historia ')+(m.familia+1)+'/'+cantidadNiveles
  $('notas').value=typeof intento.notas==='string'?intento.notas.slice(0,3000):''
  restablecerNotas()
  fallos=intento.errores
@@ -3302,6 +3349,7 @@ function descontarVida(){
  pintarMarcador()
  $('noticia').textContent='Pierdes medio corazón. '+(intento.errores===5?'Queda un intento.':'Quedan '+(6-intento.errores)+' intentos.')
  if(!sinVidas())return
+ if(esRepaso())repasos.delete(m.familia)
  registrarDato(registroMesa,'Sin vidas')
  $('mezclar').disabled=true
  abrir('Sin corazones','<div class="agotadas">'+corazones(0)+'</div><p>Gastaste los seis intentos de este pedido. Conservas tu diario y los pedidos completados.</p><p>Reintenta esta ecuación con tres corazones.</p><div class="botones">'+boton('menu','Volver al menú')+boton('reintentar','Reintentar',true)+'</div>',true)
@@ -4383,7 +4431,7 @@ function acompanar(){
 }
 $('casaIcono').innerHTML=$('salidaAula').innerHTML=casaSVG
 $('casa').onclick=()=>{
- abrir('¿Volver al inicio?','<p>'+(conVidas()?'Conservas el pedido, tus notas y tus vidas.':'Se cerrará este ejercicio. Conservas las lecciones y prácticas completadas.')+(soloSesion?' El avance solo se conserva en esta sesión.':'')+'</p><div class="botones">'+boton('cerrar','Seguir jugando')+boton('menu','Volver al inicio',true)+'</div>')
+ abrir('¿Volver al inicio?','<p>'+(esRepaso()?'Podrás retomar el repaso desde el diario mientras esta página siga abierta. Tu historia conserva su avance.':conVidas()?'Conservas el pedido, tus notas y tus vidas.':'Se cerrará este ejercicio. Conservas las lecciones y prácticas completadas.')+(soloSesion?' El avance solo se conserva en esta sesión.':'')+'</p><div class="botones">'+boton('cerrar','Seguir jugando')+boton('menu','Volver al inicio',true)+'</div>')
 }
 $('sonido').onclick=()=>volumen(!sonido)
 $('audioEntrada').onclick=()=>volumen(!sonido)

@@ -1637,6 +1637,80 @@ body:has(#menuJuego[open]) #modal::backdrop{background:#11092130;backdrop-filter
  #medallero button:nth-child(n){grid-column:auto}
  #medallero img{height:60px}
 }
+
+/* Taller de Alba en la mesa de preparación. */
+#laboratorio{--azul:#91d8ff;--violeta:#dab9ff;--miel:#ffd28c;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(14px,2vw,32px);align-items:stretch;margin:9px auto 0;max-width:1100px}
+#laboratorio[hidden],#bandeja[hidden]{display:none}
+#laboratorio .muestra{background:#191b32;border:1px solid #95784e;border-radius:15px;padding:10px 13px 5px;display:grid;grid-template-rows:auto 1fr;box-shadow:inset 0 0 0 3px #20192f,inset 0 0 0 4px #46394c}
+.rotuloPaso{display:flex;justify-content:space-between;align-items:center;gap:4px;color:var(--miel);font:600 clamp(13px,1.1vw,18px) var(--serif)}
+.rotuloPaso>span{display:flex;align-items:center;gap:6px}
+.varitaTaller{width:1.35em;height:1.35em;flex:none}
+.rotuloPaso small{font:600 clamp(11px,.94vw,15px)/1.25 'Segoe UI',sans-serif;color:#a5ecda;white-space:nowrap}
+.dibujo,.consigna,.cuentaTaller,.piezas,.dobleGrupo{display:flex;align-items:center;justify-content:center}
+.dibujo{height:clamp(78px,11.8svh,135px)}
+.arcos{width:100%;height:100%;overflow:visible}
+.cuentaTaller,.dobleGrupo{font:700 clamp(21px,2vw,33px) var(--serif);gap:.4em}
+.dobleGrupo{font-size:clamp(14px,1.35vw,23px);white-space:nowrap}
+.dobleGrupo span{color:var(--violeta);padding:8px 1px;border-bottom:2px solid #9e75ca}
+.dobleGrupo b,.cuentaTaller b{color:var(--leche)}
+.consigna{flex-direction:column;gap:clamp(9px,1.65svh,20px);min-width:0}
+#preguntaTaller{margin:0;font:700 clamp(16px,1.37vw,23px)/1.22 var(--serif);text-align:center;justify-content:center;color:#fff1ce;outline:none}
+.respuestasTaller{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,.7vw,13px)}
+.respuestasTaller.binarias{grid-template-columns:1fr 1fr}
+#laboratorio button{border:1px solid #9174b6;background:linear-gradient(#4a3b62,#332843);border-radius:12px;box-shadow:0 3px 0 #100c1e,inset 0 0 0 2px #342644;color:#ffefd5;min-height:clamp(45px,6.3svh,74px);padding:5px 4px;font:700 clamp(18px,1.8vw,28px)/1.12 var(--serif)}
+#laboratorio .binarias button{font-size:clamp(16px,1.5vw,23px)}
+.piezas{gap:10px;width:100%;padding-block:5px}
+#laboratorio .piezas button{flex:1;min-width:0;max-width:112px;white-space:nowrap}
+#laboratorio .variable{color:var(--azul)}
+#laboratorio .numero{color:var(--miel)}
+#laboratorio button.variable{background:#1c3951;border-color:#67bdee}
+#laboratorio button.numero{background:#473120;border-color:#cda065}
+#laboratorio button[aria-pressed=true]{border-color:#ffda89;background:#684c28;box-shadow:0 0 0 2px #ffd991,inset 0 0 0 2px #35233b;color:#fff8df}
+#laboratorio button.incorrecta{background:#662e3d;border-color:#ff877d;box-shadow:0 0 0 1px #ffab97}
+#laboratorio button:focus-visible{outline:3px solid #86ffe0;outline-offset:4px}
+#seleccionPiezas{font-size:clamp(14px,1.15vw,19px);text-align:center;color:#b9d4eb}
+.enTaller #formula{font-size:clamp(19px,1.86vw,30px);letter-spacing:0}
+.enTaller #formula.extensa{font-size:clamp(16px,1.48vw,25px)}
+.enTaller #formula .ladoActual{border-bottom:2px solid #dec2ff;color:#eedaff}
+.enTaller #formula .ladoActual i{color:#9ddfff}
+.enTaller #aviso{padding:3px 0 7px;margin:3px auto 4px;min-height:38px}
+.enTaller .accion{margin-top:clamp(12px,2svh,23px)}
+@media(min-width:1000px) and (max-height:660px){
+ .enTaller #estado{min-height:44px}
+ .enTaller #laboratorio{margin-top:6px}
+ .enTaller .dibujo{height:72px}
+ .enTaller #aviso{min-height:32px;font-size:14px}
+}
+@media(max-width:999px){
+ #laboratorio{gap:12px}
+ .enTaller #formula{font-size:21px}
+ .enTaller #formula.extensa{font-size:17px}
+ #laboratorio .muestra{padding:10px 12px 6px}
+ #laboratorio .dobleGrupo{font-size:clamp(13px,1.65vw,17px)}
+}
+@media(max-width:760px){
+ #laboratorio{grid-template-columns:minmax(0,1fr);gap:12px;max-width:510px}
+ #laboratorio .dibujo{height:77px}
+ #laboratorio .muestra{padding:9px 14px 4px}
+ #laboratorio .dobleGrupo{font-size:clamp(13px,3.6vw,18px)}
+ #laboratorio .cuentaTaller{font-size:23px}
+ #laboratorio .rotuloPaso{font-size:14px}
+ #laboratorio .rotuloPaso small{font-size:12px}
+ #laboratorio .consigna{gap:10px}
+ #laboratorio button{min-height:44px}
+ .enTaller #aviso{min-height:42px}
+ .enTaller #formula.extensa{font-size:clamp(16px,4vw,20px)}
+ .enTaller #formula{font-size:clamp(19px,5vw,26px)}
+ .enTaller .accion{margin-top:13px}
+}
+@media(max-width:379px){
+ #laboratorio .rotuloPaso{font-size:12.5px}
+ .varitaTaller{width:1.1em;height:1.1em}
+ #laboratorio .rotuloPaso small{font-size:11px}
+ #laboratorio .dibujo{height:68px}
+ #laboratorio .piezas{gap:7px}
+ #laboratorio .dobleGrupo{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -1733,6 +1807,7 @@ body:has(#menuJuego[open]) #modal::backdrop{background:#11092130;backdrop-filter
    </div>
   </div>
   <div id="consejo"><div class="aviso" id="aviso" role="status" aria-live="polite"></div></div>
+  <section id="laboratorio" hidden aria-labelledby="preguntaTaller"></section>
   <div id="bandeja">
    <section id="area-op" aria-labelledby="titulo-h">
     <h3 id="titulo-h"><span>1</span>Herramientas</h3>
@@ -1842,7 +1917,7 @@ function barajar(arr){
 }
 const grados=[
  ['Aprendiz','medalla-1','Dos pasos para aislar x','Elimina la constante y divide entre el coeficiente de x.'],
- ['Mago','medalla-2','Paréntesis y operaciones inversas','Deshaz las operaciones de afuera hacia dentro.'],
+ ['Mago','medalla-2','Distributiva en un miembro','Multiplica el factor de fuera por cada término del paréntesis.'],
  ['Hechicero','medalla-3','La incógnita en ambos miembros','Reúne los términos con x en un lado y las constantes en el otro.'],
  ['Maestro','medalla-4','Reducción de términos semejantes','Agrupa las x de cada lado y conserva el signo de cada término.'],
  ['Gran Maestro','medalla-5','Distributiva en ambos miembros','Multiplica cada factor por todos los términos de su paréntesis y reduce las constantes.']
@@ -1938,35 +2013,119 @@ function pedido(familia,guia=false,grado=datos.grado,clase=false,especial=null){
   }
   return nodo(eq,opciones,c?'Elimina el término con x de la derecha.':'Elimina la constante que acompaña al término con x.')
  }
- function mago(a,b,k,u,d,tipo){
-  const grupo='('+lado(a,b)+')',division=tipo==='/'
-  const cuerpo=division?lado(a,b)+' ÷ '+k:k+grupo
-  const valor=d-u,medio=division?valor*k:valor/k
-  const siguiente=lineal(a,b,0,medio)
-  const interior=nodo(cuerpo+' = '+signoTexto(valor),[opcion(division?'×':'÷',k,siguiente,'Queda libre el paréntesis.')],division?'Deshaz la división.':'Cancela el factor exterior.')
-  if(!u)return interior
-  const opciones=[cancelar(u,Math.abs(u),interior,'Aislaste el grupo.')]
-  return nodo(cuerpo+termino(u)+' = '+signoTexto(d),opciones,'Quita primero la constante exterior.')
+ // Primero se reescribe cada miembro sin cambiar su valor. Después comienza el despeje.
+ function taller(lados){
+  const inicial=lados.map(t=>t.original)
+  const listo=lineal(...lados.flatMap(t=>[t.a,t.b]))
+  const indices=[0,1]
+  function fase(eq,f,ops){
+   const id=clavePaso()
+   pasos[id]={eq:eq.join(' = '),fase:f,pista:f.pista,opciones:ops.map(([n,sig,razon])=>({
+    signo:'≡',n,sig,razon,nombre:f.nombre,registro:f.tipo==='lado'?'':razon
+   }))}
+   return id
+  }
+  function opciones(correcta,otras){
+   return [...new Set([correcta,...otras])].slice(0,4)
+  }
+  function numeros(n,variable,otros){
+   const valor=v=>variable&&v?coef(v):signoTexto(v)
+   return opciones(valor(n),[...otros,-n,n+1,n-1,n+2].map(valor))
+  }
+  // La primera opción de cada bifurcación es la ruta de referencia del solucionario.
+  function recorrer(eq,indices,etapa,fin){
+   if(!indices.length)return fin(eq)
+   if(indices.length===1)return etapa(eq,indices[0],fin)
+   const distribuir=etapa===productos
+   const f={tipo:'lado',nombre:distribuir?'Distributiva':'Agrupación',distribuir,
+    pregunta:'¿Por qué lado quieres empezar?',
+    ayuda:distribuir?'Hay un factor delante de cada paréntesis. Resuelve uno y después el otro.':'Busca términos semejantes dentro de un mismo lado del igual.',
+    pista:'Puedes elegir cualquiera de los dos. Mantén el otro miembro tal como está.'}
+   return fase(eq,f,indices.map(i=>[i?'Derecho':'Izquierdo',etapa(eq,i,nueva=>etapa(nueva,1-i,fin)),'Empezaste por el lado '+(i?'derecho.':'izquierdo.')]))
+  }
+  function cambiar(eq,i,exp){const copia=eq.slice();copia[i]=exp;return copia}
+  function productos(eq,i,fin){
+   const {k,x,b0,u,a}=lados[i]
+   const ladoTexto=i?'derecho':'izquierdo',conSigno=n=>n<0?'('+signoTexto(n)+')':signoTexto(n)
+   const factor=k+' × ',primero=factor+(x<0?'('+coef(x)+')':coef(x)),segundo=factor+conSigno(b0)
+   const parcial=cambiar(eq,i,coef(a)+' + '+segundo+termino(u))
+   const completa=cambiar(eq,i,lado(a,k*b0)+termino(u))
+   const info={i,k,x,b0,u,nombre:'Distributiva',tipo:'producto'}
+   const f2={...info,t:1,pregunta:'¿Cuánto da '+segundo+'?',
+    ayuda:'El mismo '+k+' multiplica el segundo término. Lleva su signo a la multiplicación.',
+    pista:b0<0?'Un número positivo por uno negativo da negativo. Multiplica '+k+' por '+(-b0)+' y conserva el signo menos.':'Suma '+b0+' un total de '+k+' veces. Aquí multiplicas dos números.',
+    error:'Multiplica también el segundo término, con su signo. El resultado no lleva x.',
+    respuestas:numeros(k*b0,false,[b0,-k*b0,k+b0])}
+   const segundoPaso=fase(parcial,f2,[[signoTexto(k*b0),fin(completa),segundo+' = '+signoTexto(k*b0)+'. Completaste el paréntesis '+ladoTexto+'.']])
+   const f1={...info,t:0,pregunta:'¿Cuánto da '+primero+'?',
+    ayuda:'Multiplica '+k+' por el término con x. Después usa el mismo factor con el otro término del paréntesis.',
+    pista:x===1?'Una x equivale a 1x. Multiplica '+k+' por 1 y conserva la x.':'Multiplica '+k+' por '+conSigno(x)+'. Conserva el signo del producto y la x.',
+    error:'Multiplica los números y conserva la x. Recuerda que x sola equivale a 1x.',
+    respuestas:opciones(coef(a),[signoTexto(a),coef(-a),coef(x),coef(a+1)])}
+   const primerPaso=fase(eq,f1,[[coef(a),segundoPaso,primero+' = '+coef(a)+'. Falta el segundo producto.']])
+   if(!u)return primerPaso
+   const suelto=termino(u).replaceAll(' ',''),exp=suelto+' está fuera del paréntesis y conserva su signo.'
+   const f0={...info,tipo:'fuera',t:-1,pregunta:'¿El '+k+' también multiplica el término '+suelto+'?',
+    ayuda:'Fíjate en dónde se cierra el paréntesis. Lo que viene después se conserva.',
+    pista:'El factor alcanza solo lo que está entre los dos paréntesis.',error:exp,
+    respuestas:['Sí','No']}
+   return fase(eq,f0,[['No',primerPaso,exp]])
+  }
+  function agrupar(eq,i,fin){
+   const l=lados[i],variable=!!l.extra
+   const par=variable?[l.x,l.extra]:[l.k*l.b0,l.u]
+   const [a,b]=par,resultado=a+b
+   const terminos=variable?[coef(a),termino(l.b).trim(),masX(b).trim()]:[coef(l.a),termino(a).trim(),termino(b).trim()]
+   const calculo=variable?coef(a)+masX(b):signoTexto(a)+termino(b)
+   const valido=variable?coef(resultado):signoTexto(resultado)
+   const coincidencia=variable?'0,2':'1,2'
+   const explicacion=variable?'Los dos términos llevan x. Combina sus coeficientes y conserva una x.':'Estos dos números no llevan x. Combínalos con sus signos y deja intacto el término con x.'
+   const motivo=variable?'Busca los dos términos con x. Incluye el signo que está delante de cada uno.':'Busca los dos números sin x. Cada uno lleva su propio signo.'
+   const base={i,variable,terminos,nombre:'Agrupación',calculo}
+   const f2={...base,tipo:'suma',pregunta:'¿Cuánto da '+calculo+'?',ayuda:explicacion,
+    pista:'Calcula '+signoTexto(a)+termino(b)+'. '+(variable?'Pon la x al final.':'El resultado es una constante.'),
+    error:'Fíjate en los signos. '+(variable?'Combina solo los coeficientes y conserva la x.':'Combina solo los números sin x.'),
+    respuestas:opciones(valido,[variable?signoTexto(resultado):coef(resultado),...numeros(resultado,variable,[a-b,-resultado,a,b])])}
+   const despues=cambiar(eq,i,lado(l.a,l.b))
+   const suma=fase(eq,f2,[[valido,fin(despues),calculo+' = '+valido+'. '+(i?'Lado derecho':'Lado izquierdo')+' simplificado.']])
+   const f1={...base,tipo:'pareja',pregunta:'Elige los dos términos semejantes.',ayuda:motivo,pista:motivo,
+    error:'Una cantidad con x y una sin x no se pueden reunir en un solo término.'}
+   return fase(eq,f1,[[coincidencia,suma,'Elegiste '+calculo+'. '+(variable?'Ambos términos llevan x.':'Ambos son constantes.')]])
+  }
+  function reducciones(eq){
+   const pares=indices.filter(i=>lados[i].extra||lados[i].u)
+   return recorrer(eq,pares,agrupar,fin=>{
+    if(g!==4||lados[1].extra)return listo
+    const l=lados[1],tx=coef(l.a),n=signoTexto(l.b)
+    const f={tipo:'distinguir',nombre:'Términos semejantes',i:1,pregunta:'¿Puedes combinar estos términos en uno solo?',
+     ayuda:'Mira el lado derecho. ¿Los dos términos llevan x o solo uno de ellos?',
+     pista:'En '+tx+' hay una incógnita. El número '+n+' es una constante.',
+     error:'Uno lleva x y el otro es un número suelto. Debes mantenerlos separados.',respuestas:['Sí','No']}
+    return fase(fin,f,[['No',listo,tx+' lleva x y '+n+' es una constante. Quedan separados.']])
+   })
+  }
+  const raiz=recorrer(inicial,indices.filter(i=>lados[i].k),productos,reducciones)
+  function contar(id){
+   const p=pasos[id]
+   if(!p?.fase)return 0
+   return p.fase.restantes=1+Math.max(...p.opciones.map(o=>contar(o.sig)))
+  }
+  contar(raiz)
+  return raiz
  }
- // La primera decisión verifica el término en x del lado izquierdo.
- function simplificar(eq,n,sig,nombre,pregunta,pista,razon,desarrollo=''){
-  const id=clavePaso()
-  pasos[id]={eq,accion:nombre,pregunta,pista,opciones:[{signo:'≡',n:coef(n),sig,razon,desarrollo,nombre}]}
-  return id
+ function parentesis(k,x,b0,u){
+  return {k,x,b0,u,a:k*x,b:k*b0+u,original:k+'('+lado(x,b0)+')'+termino(u)}
+ }
+ function mago(a,b,k,u,d,tipo){
+  if(tipo==='/')return nodo(lado(a,b)+' ÷ '+k+' = '+d,[opcion('×',k,lineal(a,b,0,d*k),'Deshiciste la división.')],'Deshaz la división.')
+  return taller([parentesis(k,a,b,u),{a:0,b:d,original:signoTexto(d)}])
  }
  function maestro(a,b,k,c,d,j=0){
-  const eq=lado(a,b)+masX(k)+' = '+lado(c,d)+masX(j)
-  const suma=coef(a)+masX(k)
-  return simplificar(eq,a+k,lineal(a+k,b,c+j,d),'Agrupar','Agrupa las x de la izquierda. ¿Qué término queda?',
-   suma+' = '+coef(a+k)+'. Agrupa los términos con x en cada lado.',
-   suma+' = '+coef(a+k)+'. '+(j?coef(c)+masX(j)+' = '+coef(c+j)+'.':'Las constantes se conservan.'))
+  const miembro=(x,b,extra)=>({x,b,extra,a:x+extra,original:lado(x,b)+masX(extra)})
+  return taller([miembro(a,b,k),miembro(c,d,j)])
  }
  function granMaestro(k,a,b,u,j,c,d,v){
-  const eq=k+'('+lado(a,b)+')'+termino(u)+' = '+j+'('+lado(c,d)+')'+termino(v)
-  const desarrollo=lado(k*a,k*b)+termino(u)+' = '+lado(j*c,j*d)+termino(v)
-  return simplificar(eq,k*a,lineal(k*a,k*b+u,j*c,j*d+v),'Distribuir','Distribuye a la izquierda. ¿Qué término con x obtienes?',
-   k+' × '+coef(a)+' = '+coef(k*a)+'. Multiplica también la constante del paréntesis.',
-   'Multiplicaste cada término por su factor. '+desarrollo,desarrollo)
+  return taller([parentesis(k,a,b,u),parentesis(j,c,d,v)])
  }
  const receta=guia?[3,2,14]:especial||banco[g-1][clase?cantidadNiveles:familia]
  const construir=[(a,b,d)=>lineal(a,b,0,d),mago,lineal,maestro,granMaestro][g-1]
@@ -1991,11 +2150,7 @@ function pedido(familia,guia=false,grado=datos.grado,clase=false,especial=null){
 // Los ingredientes válidos siempre caben en la bandeja, incluso con varias rutas.
 function opcionesDe(m,id){
  const p=m.pasos[id],fin=id==='fin'
- if(p.accion){
-  const n=Number(p.opciones[0].n.slice(0,-1))||1
-  const otros=barajar([...new Set([...(p.eq.match(/\d+/g)||[]).map(Number),n+1,n+2,Math.max(1,n-1),2,3,4,5,6,7,8])].filter(k=>k!==n&&k>0))
-  return {herramientas:['≡'],ingredientes:barajar([n,...otros.slice(0,5)].map(coef))}
- }
+ if(p.fase)return {herramientas:['≡'],ingredientes:p.fase.respuestas||p.opciones.map(o=>o.n)}
  const candidatos=fin?[m.res]:p.opciones.map(o=>o.n)
  const vs=new Set(candidatos),principal=candidatos[0]
  const incluir=v=>{if(vs.size<6)vs.add(signoTexto(v))}
@@ -2130,7 +2285,7 @@ const exacto=(()=>{
 // Una receta libre calcula su siguiente igualdad, sin depender de un índice predefinido.
 function pasoLibre(m,id,accion,indice){
  const desde=m.pasos[id]
- if(!desde||id==='fin'||m.clase||m.guia)return null
+ if(!desde||desde.fase||id==='fin'||m.clase||m.guia)return null
  const {signo,n}=accion,escrito=typeof accion.igualdad==='string'
  try{
   const actual=exacto.ecuacion(desde.eq)
@@ -2179,7 +2334,7 @@ function buscarPaso(m,id,accion,indice){
  if(Number.isInteger(accion))return p.opciones[accion]?.sig?p.opciones[accion]:null
  if(!accion||typeof accion!=='object')return null
  const previsto=p.opciones.find(o=>o.sig&&o.signo===accion.signo&&o.n===accion.n)
- if(!previsto&&accion.signo==='≡')return {error:p.accion==='Agrupar'?'Revisa el signo de cada término con x a la izquierda.':'Multiplica el factor exterior por el término con x de la izquierda.'}
+ if(p.fase)return previsto||(accion.signo==='≡'?{error:p.fase.error}:{aviso:'Termina primero el paso de la mesa.'})
  return previsto||pasoLibre(m,id,accion,indice)
 }
 function guardarPaso(m,{id,op}){
@@ -2501,17 +2656,20 @@ function inicial(){
  if(id==='fin')return 'Elige el número que encontraste y pulsa Entregar poción.'
 
  if(m.clase)return m.pasos[id].pista
- if(m.pasos[id].accion)return m.pasos[id].pregunta
  return 'Despeja x. Combina una herramienta y un ingrediente para operar en ambos lados.'
 }
 function mostrar(nuevo,mensaje='',acierto=false){
  id=nuevo;signo=valor=null
  if(id==='fin')registrarDato(registroMesa,'resueltas')
  const p=m.pasos[id],fin=id==='fin'
- $('miPaso').hidden=fin||m.clase||m.guia
+ $('miPaso').hidden=fin||m.clase||m.guia||!!p.fase
+ $('laboratorio').hidden=!p.fase
+ $('bandeja').hidden=!!p.fase
+ $('juego').classList.toggle('enTaller',!!p.fase)
+ $('mezclar').classList.remove('objetivo')
  m.alternativa=caminoDistinto(m,hist)
  opcion=opcionesDe(m,id)
- if(m.clase)explicarPaso()
+ if(m.clase&&!p.fase)explicarPaso()
  pintarBitacora()
  const visible=p.eq
 
@@ -2519,18 +2677,32 @@ function mostrar(nuevo,mensaje='',acierto=false){
  $('formula').innerHTML='<span>'+formato(visible)+'</span>'
  $('formula').className=p.eq.includes('\n')?'doble':p.eq.length>18?'extensa':p.eq.length>12?'larga':''
  $('formula').setAttribute('aria-label',visible.replaceAll('\n',', '))
+ if(p.fase){
+  $('ingredientes').replaceChildren()
+  $('herramientas').replaceChildren()
+  const f=p.fase
+  if(f.i!=null)$('formula').innerHTML='<span>'+visible.split(' = ').map((l,i)=>i===f.i?'<span class="ladoActual">'+formato(l)+'</span>':formato(l)).join(' <strong>=</strong> ')+'</span>'
+  prepararHechizo(p,mensaje,acierto)
+  pintarPizarra()
+  registrarCamino()
+  return
+ }
+ $('laboratorio').replaceChildren()
  $('bandeja').className=(fin?'terminado ':'')+(opcion.ingredientes.length<6?'pocas':'')
- $('titulo-h').innerHTML=fin?'Pedido original':p.accion?'Paso inicial':'<span>1</span>Herramientas'
- $('titulo-i').innerHTML=fin?'Dosis para el cliente':p.accion?'Término de la izquierda':'<span>2</span>Ingredientes'
+ $('titulo-h').innerHTML=fin?'Pedido original':'<span>1</span>Herramientas'
+ $('titulo-i').innerHTML=fin?'Dosis para el cliente':'<span>2</span>Ingredientes'
  $('herramientas').style.setProperty('--n',fin?1:opcion.herramientas.length)
  $('herramientas').setAttribute('aria-label',fin?'Ecuación del pedido':'Elige una herramienta')
- $('herramientas').innerHTML=fin?'<div class="resumen ecu">'+formato(m.original)+'</div>':p.accion?'<button class="ficha utensilio reducir" data-op="≡" aria-pressed="false"><img src="'+ARTE.libro+'" alt=""><small>'+p.accion+'</small></button>':opcion.herramientas.map(s=>fichaHerramienta(s)).join('')
+ $('herramientas').innerHTML=fin?'<div class="resumen ecu">'+formato(m.original)+'</div>':opcion.herramientas.map(s=>fichaHerramienta(s)).join('')
  $('ingredientes').innerHTML=opcion.ingredientes.map((v,i)=>'<button aria-pressed="false" class="ficha insumo" data-v="'+v+'" title="'+etiquetas[i]+' · '+v+'" aria-label="'+etiquetas[i]+', valor '+v+'"><img src="'+ARTE[ingredientes[i]]+'" alt=""><b class="'+(v.length>5?'fraccion':v.length>3?'ancha':'')+'">'+v.replace(/^-/,'−')+'</b></button>').join('')
  $('ingredientes').classList.toggle('amplios',opcion.ingredientes.some(v=>v.length>5))
  $('mezclar').innerHTML=icono('brillos')+(fin?'Entregar poción':'Mezclar')
  $('mezclar').disabled=true
  if(m.clase)acompanar()
- if(acierto)aviso(m.clase?'¡Bien! '+$('aviso').textContent:mensaje,'bien')
+ if(acierto){
+  const termina=!!hist.at(-1)?.op.nombre
+  aviso(termina?mensaje+' Ahora aplica la misma operación a ambos lados.':m.clase?'¡Bien! '+$('aviso').textContent:mensaje,'bien')
+ }
  else if(!m.clase)aviso(mensaje||inicial())
  pintarPizarra()
  registrarCamino()
@@ -2538,7 +2710,6 @@ function mostrar(nuevo,mensaje='',acierto=false){
 function previsualizar(){
  let eq=m.pasos[id].eq
  if(id==='fin')return comprobar(valor)
- if(m.pasos[id].accion)return valor?(signo?'Término elegido · '+valor+' · Pulsa Mezclar.':'Elige «'+m.pasos[id].accion+'» para continuar.'):m.pasos[id].pregunta
  if(!valor)return (utiles[signo]?utiles[signo][1]+' · '+operaciones[signo][1]:'Elegiste '+operaciones[signo][1])+'. Ahora selecciona un ingrediente.'
  if(!signo)return 'Valor elegido · '+valor+'. Ahora elige una herramienta.'
  const v=/[ /−-]/.test(valor)?'('+valor+')':valor
@@ -2568,6 +2739,7 @@ function err(msg){
 function mezclar(){
  if(sinVidas()||ganado)return
  if(pausaJuego)return
+ if(tallerActivo())return confirmarHechizo()
  if(ganado||!valor||(!signo&&id!=='fin'))return
  if((m.guia||m.clase)&&$('mezclar').disabled)return
  if(id==='fin'){
@@ -2591,7 +2763,7 @@ function avanzar(op,manual=false){
 $('mezclar').onclick=mezclar
 const entradaPaso=$('pasoNuevo')
 $('miPaso').onclick=()=>{
- if(m.guia||m.clase||id==='fin'||ganado||sinVidas()||pausaJuego)return
+ if(m.guia||m.clase||tallerActivo()||id==='fin'||ganado||sinVidas()||pausaJuego)return
  $('ecuacionPrevia').innerHTML=formato(m.pasos[id].eq)
  entradaPaso.value=''
  $('mensajePaso').textContent=''
@@ -2618,7 +2790,7 @@ $('editarPaso').onsubmit=ev=>{
  if(op.error)return err(op.error)
  avanzar(op,true)
 }
-$('pista').onclick=()=>{registrarDato(registroMesa,'pistas');huboPista=true;pistaUtilizada();if(m.guia||m.clase)return acompanar();aviso(m.pasos[id].pista,'pista')}
+$('pista').onclick=()=>{registrarDato(registroMesa,'pistas');huboPista=true;pistaUtilizada();if(tallerActivo())return aviso(m.pasos[id].pista,'pista');if(m.guia||m.clase)return acompanar();aviso(m.pasos[id].pista,'pista')}
 function abrir(titulo,html,final=false){
  $('interior').innerHTML=(final?'':'<button class="redondo cerrar" aria-label="Cerrar" data-ac="cerrar">×</button>')+'<div class="'+(final?'fin':'')+'">'+(final&&!m.guia&&!sinVidas()&&!conVidas()?'<img class="exito" src="'+ARTE.elixir+'" alt="">':'')+'<h2 id="tmodal">'+(final&&ganado?selloBien:'')+titulo+'</h2>'+html+'</div>'
  if(!modal.open)modal.showModal()
@@ -2905,8 +3077,7 @@ function explicarPaso(){
  let detalle=m.frase
  if(id==='fin')detalle='Sustituye x por '+m.res+' en la ecuación original. Ambos miembros valen '+m.comun+'. Elige el resultado para comprobarlo.'
  else if(leccionActual>=4){
-  if(p.accion)detalle=p.pregunta
-  else if(o.n.includes('x'))detalle='Resta '+o.n+' a ambos lados. Reúne las x del mismo lado y conserva los signos.'
+  if(o.n.includes('x'))detalle='Resta '+o.n+' a ambos lados. Reúne las x del mismo lado y conserva los signos.'
   else if(o.signo==='÷')detalle='El factor '+o.n+' multiplica '+(p.eq.includes('(')?'el paréntesis':'a x')+'. Al dividir los dos miembros entre '+o.n+', ese factor se convierte en 1.'
   else detalle='Para cancelar el término '+(o.signo==='+'?'−':'+')+o.n+', '+(o.signo==='+'?'suma ':'resta ')+o.n+' a los dos lados. Así conservas el valor de x.'
  }
@@ -2964,11 +3135,11 @@ function explicar(){
  '<div class="ejemploRegla"><span>3x + 2 = 14</span><span>− 2<br>⟶</span><span>3x = 12</span><span>÷ 3<br>⟶</span><span>x = 4</span></div>'+
  '<p>Restamos 2 y dividimos entre 3. Al sustituir x por 4 se cumple 3 × 4 + 2 = 14.</p>'+
  guiaUtiles()+
- '<p>Elige la operación inversa. La etiqueta del ingrediente indica cuánto aplicas a cada miembro. La pizarra conserva los pasos válidos y la comprobación. En Pasos puedes deshacer. Una pista te orienta sin gastar vidas.</p>'+
+ '<p>Elige la operación inversa. La etiqueta del ingrediente indica cuánto aplicas a cada miembro. La pizarra conserva los pasos válidos y la comprobación. Al distribuir o agrupar, cada lado conserva su valor. Al despejar, aplica la misma operación en los dos lados. Una pista te orienta sin gastar vidas.</p>'+
  '<details class="reglas"><summary>El espejo y la transposición</summary><p>5x − 3 = 2x + 12. Restamos 2x y sumamos 3 en ambos miembros. Abreviamos así el despeje.</p><p>5x − 2x = 12 + 3 → 3x = 15 → x = 5.</p><p>Al sustituir, 25 − 3 y 10 + 12 dan 22.</p></details>'+
  '<p>El progreso se guarda en este navegador. Si lo comparte más de una persona, «Mi aprendizaje» reúne sus actividades.</p>'+
  '<ol class="instrucciones"><li>Elige una herramienta y un ingrediente. Puede ser un número o un término como <b>2x</b>.</li>'+
- '<li>Pulsa <b>Mezclar</b> o escribe una igualdad equivalente en <b>Mi paso</b>. Puedes despejar en otro orden. En Maestro agrupa las x de la izquierda. En Gran Maestro distribuye el factor y elige el término con x de la izquierda.</li>'+
+ '<li>Después del taller, pulsa <b>Mezclar</b> o escribe una igualdad equivalente en <b>Mi paso</b>. Puedes despejar en otro orden. En el taller, elige un lado si hay dos pendientes. Sigue las flechas y calcula cada producto con su signo. Para agrupar, toca dos términos semejantes del mismo lado, comprueba la pareja y calcula el resultado. Con Pasos puedes deshacer la última decisión.</li>'+
  '<li>Cuando x quede sola, selecciona su valor y pulsa <b>Entregar poción</b>. Respeta el signo y las fracciones.</li></ol>'+
  '<details class="reglas"><summary>Dónde empezar</summary><p>En <b>Práctica</b> puedes elegir el tutorial, las cuatro operaciones, una clase por rango o practicar libremente. En <b>Historia</b> resuelve once pedidos para devolver la luz a Lucerna. Ganas una medalla al terminar el tutorial y otra en cada ascenso de Historia. Puedes verlas en <b>Medallas</b> desde el inicio. Cada personaje te cuenta qué le pasó y te deja un recuerdo para el álbum del diario. Si hay términos con x en ambos lados, puedes reunirlos primero o empezar por las constantes.</p></details>'+
  '<details class="reglas"><summary>Corazones y pistas</summary>'+reglasVidas+'<p>Pulsa Pausa para detener la partida.</p></details>'
@@ -3066,7 +3237,11 @@ function prepararIntento(){
  if(pendiente&&Number.isInteger(pendiente.errores)&&pendiente.errores>=0&&pendiente.errores<6&&
     Number.isFinite(pendiente.inicio)&&Array.isArray(pendiente.camino)){
   intento=pendiente
+  // Las antiguas recetas guardaban una única respuesta para toda la distribución.
+  if(m.pasos.inicio.fase&&intento.versionPasos!==2)intento.camino=[]
+
  }else intento={inicio:Date.now(),errores:0,pista:false,camino:[],notas:''}
+ intento.versionPasos=2
  serie.pendiente=intento
  $('ronda').textContent=nombreRango(m.grado)+' · Historia '+(m.familia+1)+'/'+cantidadNiveles
  $('notas').value=typeof intento.notas==='string'?intento.notas.slice(0,3000):''
@@ -3125,7 +3300,7 @@ const reglasVidas='<p>En Historia tienes 3 corazones por pedido. Cada error cues
 
 // La pizarra siempre parte de igualdades validadas. Los apuntes son texto libre.
 function nombrePaso(op){
- if(op.nombre)return op.nombre+' términos'
+ if(op.nombre)return op.registro||op.nombre
  if(op.escrito)return op.desplegado?'Simplificación propia':'Tu igualdad equivalente'
  return op.signo+' '+(op.n.startsWith('−')?'('+op.n+')':op.n)+' a ambos lados'
 }
@@ -3135,7 +3310,11 @@ function trazo(eq,op=''){
 function pintarPizarra(){
  const lista=$('despeje')
  let contenido=trazo(m.original)
- for(const {op} of hist){
+ for(const {id:anterior,op} of hist){
+  if(op.nombre&&m.pasos[anterior].eq===m.pasos[op.sig].eq){
+   if(op.registro)contenido+='<div class="pasoTiza"><small>'+op.registro+'</small></div>'
+   continue
+  }
   if(op.desarrollo)contenido+=trazo(op.desarrollo,nombrePaso(op))
   contenido+=trazo(m.pasos[op.sig].eq,op.desarrollo?'Distribuir y simplificar':nombrePaso(op))
  }
@@ -3936,10 +4115,10 @@ document.addEventListener('keydown',e=>{
 const umbrales=[0,2,4,7,9]
 const charlas=[
  ['Hay 17 gotas para tres frascos y la balanza. ¿Cuántas apartas para la balanza?',['3 gotas','2 gotas'],['El 3 cuenta los frascos. Busca las gotas que quedan sueltas.','Guardamos dos. En la mesa, piensa cómo quitar la reserva de ambos lados.']],
- ['El 4 multiplica todo el paréntesis. ¿Cómo prefieres empezar?',['Dividir entre 4','Distribuir el 4'],['Con las tijeras divides ambos miembros entre 4. Queda x + 3 = 11.','Cada término se multiplica por 4. Escribe 4x + 12 = 44 en «Mi paso».']],
+ ['¿A qué términos llega el 4 que está fuera del paréntesis?',['Solo a la x','A la x y al 3'],['Dentro también está el 3. Cada cantero recibe tres setas.','Multiplica el factor por los dos términos. En la mesa calcularás cada producto.']],
  ['Hay frascos en ambos platillos. ¿Cuántos retiras de cada lado para dejar todos los frascos a la izquierda?',['Dos frascos','Dos gotas'],['La pipeta con 2x retira dos frascos de cada lado. Quedan 2x + 2 = 12.','Dos gotas pesan lo mismo en ambos lados, pero todavía quedarían frascos en ambos platos.']],
- ['Usaste 2 de las 7 dosis. ¿Cuántas dosis quedan antes de contar la gota perdida?',['9 dosis','5 dosis'],['Las dosis que usaste se restan.','7x − 2x = 5x. La gota que se perdió se resta aparte.'],'5x − 1 = 3x + 15'],
- ['Cada uno de los tres tramos tiene dos luces extra. ¿Cómo se escribe el total del mapa?',['3x + 2','3x + 6'],['Las dos luces extra se repiten en cada tramo.','El 3 multiplica a x y también a 2. Ahora distribuye el 2 del otro lado.'],'3x + 6 = 2x + 12']
+ ['Cuando reúnes dosis de tinta, ¿qué haces con la gota que se perdió?',['La cuento como una dosis','La dejo separada'],['La x representa una dosis completa. Una gota suelta no equivale a una dosis.','Conserva la gota con su signo y agrupa las dosis del mismo lado.']],
+ ['Hay un paréntesis en cada lado. ¿Qué paréntesis multiplica el 3?',['Los dos','Solo el de la izquierda'],['El signo igual separa las dos expresiones. A la derecha hay otro factor.','Cada paréntesis tiene su propio factor. Puedes elegir por cuál empezar.']]
 ]
 function ofrecerRango(f){
  const i=umbrales.indexOf(f)
@@ -3960,7 +4139,7 @@ function presentarRango(i,historia){
  let aceptado=false
  dialogo.addEventListener('close',cerrar)
  for(const b of dialogo.querySelectorAll('[data-elegir]'))b.onclick=()=>{
-  const n=+b.dataset.elegir,ok=i===1||n===(i===2?0:1)
+  const n=+b.dataset.elegir,ok=n===(i===2?0:1)
   for(const boton of dialogo.querySelectorAll('[data-elegir]'))boton.classList.toggle('respuestaCorrecta',boton===b&&ok)
   $('expRango').classList.toggle('revisar',!ok)
   $('expRango').innerHTML='<p>'+(ok?selloBien+'¡Correcto! ':'')+mensajes[n]+'</p>'+(ok&&desarrollo?'<div class="ecu">'+formato(desarrollo)+'</div>':'')
@@ -4030,6 +4209,106 @@ function verMedallas(){
 }
 $('verMedallas').onclick=verMedallas
 
+// Las tarjetas muestran solo la decisión que falta. Las operaciones confirmadas
+// pasan al mismo historial que los pasos de despeje y se pueden deshacer.
+let seleccionTaller=[]
+const varitaTaller='<svg aria-hidden="true" class="varitaTaller" viewBox="0 0 32 32"><path d="M4 27 19 12" stroke="#ffca70" stroke-width="4" stroke-linecap="round"/><path d="m5 25 9-9" stroke="#d5b5ff" stroke-width="3" stroke-linecap="round"/><path fill="#ffe19d" d="m22 1 2 6 7 2-7 2-2 7-2-7-7-2 7-2Z"/><path fill="#99e3ff" d="m9 3 1 3 3 1-3 1-1 3-1-3-3-1 3-1ZM25 17l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/></svg>'
+const tallerActivo=()=>m?.pasos[id]?.fase
+function diagramaFactor(f){
+ const {k,x,b0,u,t}=f
+ const dorado='#ffd486',azul='#86d8ff',morado='#d6b1ff',tenue='#978ca8'
+ const flecha=(n,d,cabeza,color)=>'<path d="'+d+'" fill="none" stroke="'+(t===n?color:tenue)+'" stroke-width="'+(t===n?3.1:1.65)+'" '+(t===n?'':'stroke-dasharray="5 4"')+'/><path d="'+cabeza+'" fill="'+(t===n?color:tenue)+'"/>'
+ const txt=(xx,s,color)=>'<text x="'+xx+'" y="78" fill="'+color+'">'+s+'</text>'
+ return '<svg class="arcos" viewBox="0 0 '+(u?326:248)+' 96" role="img" aria-label="El '+k+' multiplica a '+coef(x)+' y a '+signoTexto(b0)+(u?'. El término '+termino(u)+' queda fuera.':'')+'">'+
+ flecha(0,'M29 48 C39 18 87 18 99 41','M92 39 L104 49 L104 34 Z',azul)+
+ flecha(1,'M28 46 C49 -4 170 -4 189 39','M182 37 L194 48 L194 33 Z',dorado)+
+ '<g text-anchor="middle" font-family="Georgia,serif" font-size="31" font-weight="bold">'+
+ txt(28,k,morado)+txt(57,'(','#fff2db')+txt(99,coef(x),azul)+txt(146,b0>0?'+':'−',dorado)+txt(192,Math.abs(b0),dorado)+txt(226,')','#fff2db')+
+ (u?txt(279,termino(u),t===-1?'#fff4d9':tenue):'')+'</g></svg>'
+}
+function lienzoPaso(f,eq){
+ if(f.tipo==='lado'){
+  return '<div class="dobleGrupo">'+eq.split(' = ').map(s=>'<span>'+formato(s)+'</span>').join('<b>=</b>')+'</div>'
+ }
+ if(f.tipo==='producto'||f.tipo==='fuera')return diagramaFactor(f)
+ if(f.tipo==='pareja')return '<div class="piezas" role="group" aria-label="Marca dos términos del mismo tipo">'+f.terminos.map((t,j)=>
+  '<button type="button" data-pieza="'+j+'" aria-pressed="false" class="'+(t.includes('x')?'variable':'numero')+'">'+t+'</button>').join('')+'</div>'
+ if(f.tipo==='suma')return '<div class="cuentaTaller '+(f.variable?'variable':'numero')+'">'+f.calculo+' <b>= ?</b></div>'
+ return '<div class="cuentaTaller"><span class="variable">'+coefDe(f,eq)+'</span> <span class="numero">'+eq.split(' = ')[1].split(' ').slice(1).join(' ')+'</span></div>'
+}
+function coefDe(f,eq){return eq.split(' = ')[f.i].split(' ')[0]}
+function prepararHechizo(p,mensaje,acierto){
+ const f=p.fase,grupo=f.tipo==='pareja',escoge=f.tipo==='lado'
+ const zona=$('laboratorio'),total=m.pasos.inicio.fase.restantes,n=total-f.restantes+1
+ seleccionTaller=[]
+ const lado=escoge?'Ambos lados':f.i?'Lado derecho':'Lado izquierdo'
+ const titulo=f.tipo==='producto'||f.tipo==='fuera'||f.distribuir?'Distribuir':'Agrupar'
+ const opciones=escoge?p.opciones.map(o=>o.n):barajar(f.respuestas||[])
+ if(m.clase){
+  $('relato').textContent=f.ayuda
+  $('medida').textContent=titulo+' · '+lado.toLowerCase()
+ }
+ const respuestas=grupo?'<div id="seleccionPiezas" aria-live="polite"></div>':
+  '<div class="respuestasTaller '+(opciones.length===2?'binarias':'')+'">'+opciones.map(s=>'<button type="button" data-respuesta="'+s+'" aria-pressed="false">'+
+  (escoge&&s==='Izquierdo'?'← ':'')+s+(escoge&&s==='Derecho'?' →':'')+'</button>').join('')+'</div>'
+ zona.innerHTML='<div class="muestra"><div class="rotuloPaso"><span>'+varitaTaller+titulo+' · '+lado+'</span><small>Paso '+n+' de '+total+'</small></div><div class="dibujo">'+lienzoPaso(f,p.eq)+'</div></div>'+
+  '<div class="consigna"><h3 tabindex="-1" id="preguntaTaller">'+f.pregunta+'</h3>'+respuestas+'</div>'
+ $('mezclar').textContent=escoge?'Empezar por aquí':grupo?'Comprobar pareja':'Comprobar'
+ $('mezclar').disabled=true
+ if(grupo)marcarTaller()
+ const guia=escoge?'Elige un lado. Al terminarlo, seguirás con el otro.':grupo?'Toca ambos términos junto con sus signos.':f.tipo==='suma'?'Mantén el signo de cada término.':f.tipo==='distinguir'?'Observa si ambos términos llevan x.':'Sigue las flechas. El factor solo multiplica lo que está dentro del paréntesis.'
+ aviso(mensaje||guia,acierto?'bien':'')
+}
+function marcarTaller(){
+ const f=tallerActivo(),grupo=f.tipo==='pareja'
+ for(const b of $('laboratorio').querySelectorAll('button')){
+  const marcado=seleccionTaller.includes(b.dataset.pieza??b.dataset.respuesta)
+  b.setAttribute('aria-pressed',String(marcado))
+  b.classList.remove('incorrecta')
+ }
+ if(grupo){
+  const t=seleccionTaller.map(i=>f.terminos[i])
+  $('seleccionPiezas').textContent=t.length?'Elegiste '+t.join('  y  ')+(t.length===1?' · Falta uno':''):'Selecciona dos términos del recuadro.'
+ }
+ $('mezclar').disabled=seleccionTaller.length!==(grupo?2:1)
+}
+$('laboratorio').onclick=e=>{
+ const b=e.target.closest('button'),f=tallerActivo()
+ if(!b||!f||ganado||pausaJuego||sinVidas())return
+ const v=b.dataset.pieza??b.dataset.respuesta
+ if(f.tipo==='pareja'){
+  if(seleccionTaller.includes(v))seleccionTaller=seleccionTaller.filter(s=>s!==v)
+  else seleccionTaller=[...seleccionTaller.slice(-1),v]
+ }else seleccionTaller=[v]
+ marcarTaller()
+}
+function confirmarHechizo(){
+ if($('mezclar').disabled)return
+ const p=m.pasos[id],f=p.fase
+ const n=seleccionTaller.slice().sort().join(',')
+ const op=buscarPaso(m,id,{signo:'≡',n},hist.length)
+ if(!op?.sig){
+  let msg=f.error
+  if(f.tipo==='producto'&&f.t===0&&!n.includes('x'))msg='El primer producto lleva x. Multiplica los números sin perder la incógnita.'
+  if(f.tipo==='producto'&&f.t===1&&f.b0<0&&!n.startsWith('−'))msg='El segundo término es negativo. Un factor positivo conserva el signo menos.'
+  if(f.tipo==='suma'&&f.variable&&!n.includes('x'))msg='Estás juntando cantidades de x. El resultado también lleva x.'
+  if(f.tipo==='suma'&&!f.variable&&n.includes('x'))msg='Ambos números son constantes. Su suma no lleva x.'
+  for(const b of $('laboratorio').querySelectorAll('[aria-pressed=true]'))b.classList.add('incorrecta')
+  $('mezclar').disabled=true
+  err(msg)
+  return
+ }
+ const teclado=$('mezclar').matches(':focus-visible')
+ hist.push({id,op,preview:p.eq+' → '+m.pasos[op.sig].eq})
+ sonarAcierto()
+ mostrar(op.sig,op.razon,true)
+ if(teclado){
+  const foco=tallerActivo()?$('preguntaTaller'):document.querySelector('#bandeja .objetivo')||document.querySelector('#bandeja .ficha')
+  foco?.focus({preventScroll:true})
+ }
+}
+
+
 // Entrada y controles de la mesa.
 let tutorialEnCurso=false,parlamento=0,pantalla=''
 const casaSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v11h5v-7h4v7h5V9"/></svg>'
@@ -4070,7 +4349,7 @@ function acompanar(){
  mezclar.disabled=!(operacionLista&&valorListo)
  if(m.clase){
   const texto=operacionLista&&valorListo?previsualizar()+' · '+(tecla?'Pulsa Mezclar.':'Entrega la poción.'):
-   operacionLista&&tecla&&m.pasos[id].accion?m.pasos[id].pista:operacionLista&&tecla?'Selecciona el ingrediente '+numero+' para aplicar la operación a ambos lados.':m.pasos[id].pista
+   operacionLista&&tecla?'Selecciona el ingrediente '+numero+' para aplicar la operación a ambos lados.':m.pasos[id].pista
   aviso(texto,mezclar.disabled?'pista':'prev')
   return
  }
